@@ -237,9 +237,23 @@ Warenkorb und Ziffernfeld bleiben genau wie sie sind.
 | `advent` | 1. Adventsonntag (berechnet) – 6. Jänner | „Schöne Adventzeit!“, ab 24.12. „Frohe Weihnachten!“, ab 31.12. „Prosit Neujahr!“ |
 
 Zwischen 3. November und dem 1. Advent gibt es kein Thema. Überschneiden sich zwei, gewinnt das
-besondere (Ostern vor Frühling, Kürbis vor Herbst, Advent vor Winter). Im Winter und Advent fällt
-im Bildschirmschoner tagsüber ganz langsam ein wenig Schnee (nicht nachts und nicht, wenn am
-Gerät „Bewegung reduzieren“ eingeschaltet ist).
+besondere (Ostern vor Frühling, Kürbis vor Herbst, Advent vor Winter).
+
+**Schneefall (Winter und Advent):** Auf der Startseite und im Bildschirmschoner fällt tagsüber ganz
+langsam ein wenig Schnee – auf der Startseite **hinter** Kacheln, Leiste und Knöpfen, also nur auf
+dem Packpapier dazwischen. Nie im Rechner, Warenkorb, Ziffernfeld, auf der Danke-Seite, in der
+Kinderecke oder auf anderen Seiten. Aus in der Nacht (`nacht_von`/`nacht_bis` beim
+Bildschirmschoner), bei „Bewegung reduzieren“ am Gerät und solange die Seite nicht sichtbar ist.
+Einstellungen unter `"jahreszeiten"`:
+
+```json
+"schnee": { "startseite": true, "bildschirmschoner": true, "anzahl": 22 }
+```
+
+- `startseite` / `bildschirmschoner`: `false` = dort kein Schnee.
+- `anzahl`: wie viele Flocken (0 bis 40; 0 = kein Schnee).
+- Der Schnee gehört zum Winter-/Advent-Thema: Ist `"jahreszeiten"` → `"aktiv": false`, fällt auch
+  kein Schnee. Testen: `?thema=advent` (mit `&nachttest` muss er verschwinden).
 
 Einstellungen in **`inhalte.json`** unter `"jahreszeiten"`:
 

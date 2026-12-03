@@ -1269,6 +1269,7 @@ function zeigeStartseite() {
   startseite.hidden = false;
   startseite.scrollTop = 0;
   zeichneSaisonLeiste();   // immer der aktuelle Monat
+  aktualisiereSchnee();
 }
 
 function zeigeRechner() {
@@ -2185,26 +2186,47 @@ function wendeJahreszeitAn() {
 }
 setInterval(wendeJahreszeitAn, 30 * 60 * 1000);   // um Mitternacht wechselt das Thema von selbst
 
-// Sehr langsamer, spärlicher Schnee – nur im Bildschirmschoner, nur Winter/Advent, nicht nachts,
-// nicht bei "Bewegung reduzieren"
-function aktualisiereSchnee() {
-  const box = $("schnee");
-  const ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const soll = schonerAn && SCHNEE_THEMEN.includes(aktuellesThema) && !istNachtzeit() && !ruhig;
-  if (soll && !box.childElementCount) {
-    for (let i = 0; i < 16; i++) {
-      const flocke = neu("span", "flocke");
-      const groesse = 5 + Math.random() * 6;
-      flocke.style.left = (Math.random() * 100).toFixed(1) + "%";
-      flocke.style.width = flocke.style.height = groesse.toFixed(1) + "px";
-      flocke.style.animationDuration = (24 + Math.random() * 16).toFixed(1) + "s";
-      flocke.style.animationDelay = (-Math.random() * 40).toFixed(1) + "s";
-      box.append(flocke);
-    }
-  } else if (!soll && box.childElementCount) {
-    box.replaceChildren();
+// Sehr langsamer, spärlicher Schnee im Winter/Advent: auf der Startseite (hinter dem Inhalt) und im
+// Bildschirmschoner. Nie auf anderen Seiten, nicht nachts, nicht bei "Bewegung reduzieren",
+// angehalten, solange die Seite nicht sichtbar ist. Einstellungen: inhalte.json → "jahreszeiten" → "schnee".
+const SCHNEE_STANDARD = { startseite: true, bildschirmschoner: true, anzahl: 22 };
+
+function schneeEinst() {
+  const s = jahreszeitenEinst && jahreszeitenEinst.schnee && typeof jahreszeitenEinst.schnee === "object" ? jahreszeitenEinst.schnee : {};
+  const anzahl = Number.isInteger(s.anzahl) && s.anzahl >= 0 && s.anzahl <= 40 ? s.anzahl : SCHNEE_STANDARD.anzahl;
+  return { startseite: s.startseite !== false, bildschirmschoner: s.bildschirmschoner !== false, anzahl };
+}
+
+// Flocken in eine Ebene setzen (nur wenn sich die Anzahl ändert – sonst bleibt alles, wie es ist)
+function fuelleSchnee(box, anzahl) {
+  if (box.childElementCount === anzahl) return;
+  box.replaceChildren();
+  for (let i = 0; i < anzahl; i++) {
+    const flocke = neu("span", "flocke");
+    const gross = Math.random() < 0.15;                      // ein paar etwas größere
+    const groesse = gross ? 10 + Math.random() * 3 : 4 + Math.random() * 6;
+    flocke.style.left = (Math.random() * 100).toFixed(1) + "%";
+    flocke.style.width = flocke.style.height = groesse.toFixed(1) + "px";
+    flocke.style.animationDuration = (20 + Math.random() * 20).toFixed(1) + "s";   // 20–40 s
+    flocke.style.animationDelay = (-Math.random() * 40).toFixed(1) + "s";
+    if (Math.random() < 0.5) flocke.style.animationName = "schnee-fallen-links";   // nicht alle treiben gleich
+    box.append(flocke);
   }
 }
+
+function aktualisiereSchnee() {
+  const einst = schneeEinst();
+  const ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const erlaubt = SCHNEE_THEMEN.includes(aktuellesThema) && !istNachtzeit() && !ruhig && einst.anzahl > 0;
+  const imSchoner = erlaubt && schonerAn && einst.bildschirmschoner;
+  // Startseite: nur wenn sie zu sehen ist (nicht unter Rechner, Danke-Seite, Kinderecke, anderen Seiten oder dem Schoner)
+  const aufStart = erlaubt && einst.startseite && !startseite.hidden && !schonerAn;
+  fuelleSchnee($("schnee"), imSchoner ? einst.anzahl : 0);
+  fuelleSchnee($("schnee-start"), aufStart ? einst.anzahl : 0);
+  document.documentElement.classList.toggle("schnee-pause", document.hidden === true);
+}
+document.addEventListener("visibilitychange", aktualisiereSchnee);
+setInterval(aktualisiereSchnee, 1000);   // z. B. um 22:00 aus, um 06:00 wieder an, beim Seitenwechsel
 
 // ===== Kinderecke =====
 // Zwei einfache Spiele mit den Produkt-Icons aus bilder/icons.svg. Einstellungen in inhalte.json:

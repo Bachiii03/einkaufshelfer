@@ -1828,11 +1828,12 @@ html[data-thema="advent"] .deko-rand { background-image: url("bilder/jahreszeite
 .schnee { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 2; overflow: hidden; pointer-events: none; }
 .flocke {
   position: absolute;
-  top: -12px;
+  top: -14px;
   border-radius: 50%;
   background: #FFFFFF;
-  box-shadow: 0 0 0 1px rgba(51, 38, 26, .25);
+  box-shadow: 0 0 0 1px rgba(51, 38, 26, .22);
   opacity: .85;
+  will-change: transform;
   animation: schnee-fallen 30s linear infinite;
 }
 @keyframes schnee-fallen {
@@ -1840,6 +1841,15 @@ html[data-thema="advent"] .deko-rand { background-image: url("bilder/jahreszeite
   50% { transform: translate(18px, 52vh); }
   100% { transform: translate(-6px, 104vh); }
 }
+@keyframes schnee-fallen-links {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-16px, 52vh); }
+  100% { transform: translate(8px, 104vh); }
+}
+/* Seite nicht sichtbar → Schnee angehalten */
+.schnee-pause .flocke { animation-play-state: paused; }
+/* Startseite: Schnee liegt über dem Packpapier, aber HINTER dem Inhalt (der hat z-index 1) */
+.schnee-start { position: fixed; z-index: 0; }
 @media (prefers-reduced-motion: reduce) { .flocke { display: none; } }
 .schoner-dimmer { z-index: 3; }
 .folie-gruss { margin: 0; font-family: var(--schrift-titel); font-weight: 700; font-size: clamp(24px, 4.5vh, 40px); color: var(--gruen); }

@@ -166,6 +166,18 @@ function pruefeJahreszeiten(j) {
   const wer = 'inhalte.json, "jahreszeiten"';
   if (!j || typeof j !== "object" || Array.isArray(j)) return fehler.push(`${wer}: muss ein Block { "aktiv": true, "themen": { ... } } sein.`);
   if (typeof j.aktiv !== "boolean") fehler.push(`${wer}: "aktiv" muss true oder false sein (ohne Anführungszeichen).`);
+  if (j.schnee !== undefined) {
+    const sc = j.schnee;
+    if (!sc || typeof sc !== "object" || Array.isArray(sc)) fehler.push(`${wer}, "schnee": muss so aussehen: { "startseite": true, "bildschirmschoner": true, "anzahl": 22 }`);
+    else {
+      for (const f of ["startseite", "bildschirmschoner"]) {
+        if (sc[f] !== undefined && typeof sc[f] !== "boolean") fehler.push(`${wer}, "schnee": "${f}" muss true oder false sein (ohne Anführungszeichen).`);
+      }
+      if (sc.anzahl !== undefined && (typeof sc.anzahl !== "number" || !Number.isInteger(sc.anzahl) || sc.anzahl < 0 || sc.anzahl > 40)) {
+        fehler.push(`${wer}, "schnee": "anzahl" muss eine ganze Zahl zwischen 0 und 40 sein (ohne Anführungszeichen).`);
+      }
+    }
+  }
   if (!j.themen || typeof j.themen !== "object" || Array.isArray(j.themen)) return fehler.push(`${wer}: "themen" muss ein Block { ... } sein.`);
   for (const [name, th] of Object.entries(j.themen)) {
     const w = `${wer}, Thema "${name}"`;
