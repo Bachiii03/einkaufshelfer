@@ -309,9 +309,9 @@
     <path d="M10 34h15" fill="none" stroke-width="2"/>
     <rect x="32" y="30" width="20" height="29" rx="4" fill="#DDEFF0"/>
     <rect x="31" y="24" width="22" height="7" rx="2" fill="#E8961E"/>
-    <!-- Rückgabe-Pfeil: Bogen von rechts nach links, Spitze zeigt auf das Glas -->
-    <path d="M54 18C54 8 41 5 35 14" fill="none" stroke-width="3"/>
-    <path d="M35 14l6.5-2.5M35 14l-1-7" fill="none" stroke-width="3"/>
+    <!-- Rückgabe-Pfeil: Bogen von links nach rechts, gefüllte Spitze zeigt nach unten (mit Abstand zum Deckel) -->
+    <path d="M34 17C36 5 50 3 52 12" fill="none" stroke-width="3"/>
+    <path d="M47 12.5L57.5 11L53 19.5Z" fill="#33261A" stroke-width="2"/>
   </g>
 </symbol>
 
