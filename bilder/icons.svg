@@ -309,8 +309,9 @@
     <path d="M10 34h15" fill="none" stroke-width="2"/>
     <rect x="32" y="30" width="20" height="29" rx="4" fill="#DDEFF0"/>
     <rect x="31" y="24" width="22" height="7" rx="2" fill="#E8961E"/>
-    <path d="M36 16c4-7 13-7 17 0" fill="none"/>
-    <path d="M49 11l4 5-6 2" fill="none"/>
+    <!-- Rückgabe-Pfeil: Bogen von rechts nach links, Spitze zeigt auf das Glas -->
+    <path d="M54 18C54 8 41 5 35 14" fill="none" stroke-width="3"/>
+    <path d="M35 14l6.5-2.5M35 14l-1-7" fill="none" stroke-width="3"/>
   </g>
 </symbol>
 
