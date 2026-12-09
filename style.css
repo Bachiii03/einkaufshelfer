@@ -289,6 +289,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   font-size: 24px;
   line-height: 1.15;
   padding: 0 2px;
+  overflow-wrap: break-word;   /* lange Namen (z. B. "G'spritzt Apfel/Birne/Marille") umbrechen statt abschneiden */
+  hyphens: auto;
 }
 .kachel .info {
   margin: 0;
@@ -1940,4 +1942,62 @@ html[data-thema="advent"] .deko-rand { background-image: url("bilder/jahreszeite
 @media (min-width: 900px) and (max-width: 1199px) {
   .start-unten { gap: 10px; }
   .start-klein { padding: 0 13px; font-size: 1rem; }
+}
+
+
+/* ===== iPad-Feinschliff (z. B. iPad 7, 1080 × 810 quer) ===== */
+.start-klein[hidden] { display: none; }
+.zeile-name { overflow-wrap: break-word; hyphens: auto; }
+
+/* "↓ weitere Artikel" unten an der Liste, mit weichem Ausblenden */
+.liste-mehr {
+  position: relative;
+  flex: none;
+  margin-top: -34px;
+  padding: 18px 0 4px;
+  text-align: center;
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--braun);
+  background: linear-gradient(to bottom, rgba(251, 245, 233, 0), var(--papier) 55%);
+  pointer-events: none;
+}
+.liste-mehr[hidden] { display: none; }
+
+/* Tablets mit wenig Höhe: Warenkorb-Zeilen einzeilig, unterer Teil kompakter → mind. 5 Artikel sichtbar */
+@media (min-width: 800px) and (max-height: 900px) {
+  .warenkorb { padding: 12px 14px; }
+  .warenkorb h2 { font-size: 1.3rem; margin-bottom: 0; line-height: 1.2; }
+
+  .zeile {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0 8px;
+    padding: 5px 0;
+    border-bottom-width: 1px;
+  }
+  .zeile-name { font-size: 1rem; line-height: 1.15; }
+  .zeile-name small { font-size: .85rem; }
+  .zeile-steuerung { grid-column: auto; grid-row: 1; grid-column-start: 2; gap: 4px; }
+  .zeile-steuerung .menge { font-size: 1.15rem; }
+  .zeile-betrag { grid-column-start: 3; grid-row: 1; min-width: 3.9em; font-size: 1.05rem; }
+
+  /* Unterer Teil: Leergut und Neuer Einkauf nebeneinander */
+  .kasse {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 10px;
+    padding-top: 8px;
+  }
+  .kasse > * { grid-column: 1 / -1; }
+  .kasse .btn-leergut { grid-column: 1; grid-row: 1; margin: 0 0 8px; min-height: 52px; padding: 4px 8px; gap: 6px; }
+  .kasse .btn-neu { grid-column: 2; grid-row: 1; margin: 0 0 8px; min-height: 52px; font-size: .98rem; }
+  .kasse:has(.btn-leergut[hidden]) .btn-neu { grid-column: 1 / -1; }
+  .btn-leergut svg { width: 28px; height: 28px; }
+  .btn-leergut .lg-text strong { font-size: .98rem; line-height: 1.1; }
+  .btn-leergut .lg-text small { display: none; }   /* Betrag steht ohnehin in der Leergut-Zeile */
+  .summe-zeile { margin-bottom: 6px; }
+  .summe-label { font-size: 1.35rem; }
+  .summe-betrag { font-size: 40px; }
+  .btn-fertig { min-height: 58px; font-size: 1.3rem; }
+  .kasse .hinweis { margin-top: 6px; padding: 3px 8px; font-size: .8rem; line-height: 1.2; }
 }

@@ -160,6 +160,19 @@ Gut zu wissen:
 
 Die automatische Prüfung kontrolliert auch diese Einstellungen (Zahlen, Uhrzeit-Format).
 
+## Startseite: Knöpfe ein- und ausblenden
+
+In **`inhalte.json`**:
+
+```json
+"startseite": { "ueber_uns_zeigen": false },
+"kinderecke": { "aktiv": false, "kinder_minuten": 3 }
+```
+
+- `ueber_uns_zeigen`: `true` = Knopf „Über uns“ auf der Startseite zeigen, `false` = ausblenden.
+- `kinderecke` → `aktiv`: `true` = Knopf „Für Kinder“ zeigen, `false` = ausblenden.
+- Die Seiten selbst bleiben erhalten – nur die Knöpfe verschwinden.
+
 ## Kinderecke
 
 Auf der Startseite gibt es unten den Knopf **„Für Kinder“** mit zwei Spielen:

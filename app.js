@@ -65,6 +65,16 @@ function zahlBetrag() {
 }
 
 // Kleines Element mit Klasse und Text erzeugen
+// Produktname für Kacheln: nach jedem "/" darf umgebrochen werden ("Apfel/Birne/Marille")
+function mitUmbruch(el, text) {
+  String(text).split("/").forEach((teil, i, alle) => {
+    el.append(teil + (i < alle.length - 1 ? "/" : ""));
+    if (i < alle.length - 1) el.append(document.createElement("wbr"));
+  });
+  return el;
+}
+function nameElement(text) { return mitUmbruch(neu("h3", "name"), text); }
+
 function neu(tag, klasse, text) {
   const e = document.createElement(tag);
   if (klasse) e.className = klasse;
@@ -94,6 +104,7 @@ const ENGLISCH = {
   "Warenkorb": "Basket",
   "Ihr Einkauf": "Your basket",
   "Noch nichts ausgewählt.": "Nothing selected yet.",
+  "↓ weitere Artikel": "↓ more items",
   "Summe": "Total",
   "Fertig – zur Kassa": "Done – pay at the cash box",
   "Neuer Einkauf": "New purchase",
@@ -397,7 +408,7 @@ function zeichneKacheln() {
     const kachel = neu("div", "kachel");
     kachel.dataset.produkt = p.name;
 
-    kachel.append(fotoStreifen(p), neu("h3", "name", pName(p.name)));
+    kachel.append(fotoStreifen(p), nameElement(pName(p.name)));
     const info = sprache === "en" && p.infoEn ? p.infoEn : p.info;
     if (info) kachel.append(neu("p", "info", info));
 
@@ -485,7 +496,10 @@ function andersKachel() {
 }
 
 // ===== Warenkorb =====
+let zuletztGeaendert = null;   // Schlüssel der zuletzt hinzugefügten Zeile → wird in den Blick gescrollt
+
 function groesseHinzufuegen(p, g) {
+  zuletztGeaendert = g.schluessel;
   const zeile = warenkorb.find((z) => z.schluessel === g.schluessel);
   if (zeile) {
     zeile.menge++;
@@ -517,6 +531,15 @@ function zeileDetail(z) {
   if (z.eigenerName) return `${t("Anderer Preis")} · ${euro(z.cent)}`;
   return "";
 }
+
+// "↓ weitere Artikel": nur wenn die Liste unten noch mehr hat, als zu sehen ist
+function zeigeMehrHinweis() {
+  const l = el.liste;
+  const mehr = l.scrollHeight - l.clientHeight - l.scrollTop > 6;
+  $("liste-mehr").hidden = !mehr;
+}
+el.liste.addEventListener("scroll", zeigeMehrHinweis, { passive: true });
+window.addEventListener("resize", zeigeMehrHinweis);
 
 // ===== Leergut zurückgeben (Einsatz) =====
 // Alle Produkte mit gleichem "einsatz"-Betrag in products.json werden zu EINER Zeile zusammengefasst
@@ -603,6 +626,7 @@ function leergutUebernehmen() {
   schliesseLeergut();
   zeichneWarenkorb();
   el.liste.scrollTop = el.liste.scrollHeight;   // Leergut-Zeilen stehen unten → dorthin scrollen
+  zeigeMehrHinweis();
 }
 
 // Eine Flasche/ein Glas direkt in den Warenkorb (wie ein Produkt antippen)
@@ -612,6 +636,7 @@ function leergutEinsDazu(a) {
   else warenkorb.push({ schluessel: a.schluessel, produkt: "", detail: "", leergut: a, cent: -a.cent, menge: 1, anders: false });
   zeichneWarenkorb();
   el.liste.scrollTop = el.liste.scrollHeight;   // Leergut-Zeilen stehen unten → dorthin scrollen
+  zeigeMehrHinweis();
 }
 
 // Nur ein Einsatz-Betrag (z. B. alles 0,50 €) → jeder Tipp = eine Flasche/ein Glas.
@@ -628,8 +653,9 @@ function zeichneWarenkorb() {
 
   warenkorb.forEach((z) => {
     const li = neu("li", z.leergut ? "zeile zeile-leergut" : "zeile");
+    li.dataset.schluessel = z.schluessel;
 
-    const name = neu("div", "zeile-name", zeileName(z));
+    const name = mitUmbruch(neu("div", "zeile-name"), zeileName(z));
     const detail = z.leergut ? zeileDetail(z)
       : z.anders ? (zeileDetail(z) || euro(z.cent)) : `${zeileDetail(z)} · ${euro(z.cent)}`;
     name.append(neu("small", "", detail));
@@ -647,6 +673,14 @@ function zeichneWarenkorb() {
   });
 
   el.leer.hidden = warenkorb.length > 0;
+
+  // Zuletzt hinzugefügte Zeile sichtbar machen (die Liste scrollt am Tablet)
+  if (zuletztGeaendert) {
+    const neueZeile = [...el.liste.children].find((li) => li.dataset.schluessel === zuletztGeaendert);
+    zuletztGeaendert = null;
+    if (neueZeile && neueZeile.scrollIntoView) neueZeile.scrollIntoView({ block: "nearest" });
+  }
+  zeigeMehrHinweis();
 
   // Orange Abzeichen: wie viele Stück dieses Produkts (alle Größen zusammen) im Warenkorb sind
   el.kacheln.querySelectorAll(".kachel[data-produkt]").forEach((k) => {
@@ -777,6 +811,7 @@ function andersHinzufuegen() {
   // (dann erscheint der Name später immer in der gerade gewählten Sprache).
   const eigenerName = name && name !== tastaturProdukt && name !== pName(tastaturProdukt) ? name : "";
   andersZaehler++;
+  zuletztGeaendert = "anders-" + andersZaehler;
   warenkorb.push({
     schluessel: "anders-" + andersZaehler,       // jede Eingabe ist eine eigene Zeile
     produkt: tastaturProdukt,                    // damit das Abzeichen auf "Speisekürbis" zählt
@@ -1707,6 +1742,8 @@ async function ladeInhalte() {
     neuImLaden = typeof inhalte.neu_im_laden === "string" ? inhalte.neu_im_laden : "";
     einsatzAuszahlen = inhalte.einsatz_auszahlen === true;
     kinderEinstellen(inhalte.kinderecke);
+    // "Über uns" auf der Startseite: "startseite": { "ueber_uns_zeigen": false } blendet den Knopf aus
+    $("start-ueber").hidden = !!(inhalte.startseite && inhalte.startseite.ueber_uns_zeigen === false);
     googleEinst = inhalte.google_bewertung && typeof inhalte.google_bewertung === "object" ? inhalte.google_bewertung : null;
     jahreszeitenEinst = inhalte.jahreszeiten && typeof inhalte.jahreszeiten === "object" ? inhalte.jahreszeiten : null;
     wendeJahreszeitAn();

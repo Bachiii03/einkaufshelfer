@@ -2,7 +2,8 @@
   "rezept_der_woche": "Kürbiscremesuppe mit Kürbiskernöl",
   "neu_im_laden": "Pak Choi aus eigenem Anbau",
   "einsatz_auszahlen": false,
-  "kinderecke": { "aktiv": true, "kinder_minuten": 3 },
+  "kinderecke": { "aktiv": false, "kinder_minuten": 3 },
+  "startseite": { "ueber_uns_zeigen": false },
   "google_bewertung": { "aktiv": true, "url": "https://g.page/r/CYj8Frv1_G9rEBM/review", "nur_bei_gut": true },
   "bildschirmschoner": {
     "aktiv": true,
