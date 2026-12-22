@@ -91,6 +91,7 @@ function neu(tag, klasse, text) {
 // Produktnamen kommen aus products.json ("name_en", "info_en").
 // Rezepte, Über uns, Neuigkeiten und Impressum bleiben deutsch (mit Hinweis).
 let sprache = "de";
+let sprachWechselBereit = false;   // erst true, wenn alles geladen ist (siehe "Start")
 const ENGLISCH = {
   // Kopf, Reiter, Warenkorb
   "Einkaufshelfer": "Shopping Helper",
@@ -261,10 +262,14 @@ const ENGLISCH = {
   // So funktioniert's
   "So funktioniert's": "How it works",
   "So funktioniert unser Hofladen": "How our farm shop works",
-  "Zum ersten Mal hier?": "First time here?",
   "Videoüberwachung:": "Video surveillance:",
   "Datenschutz": "Privacy",
-  "Tippen Sie auf „So funktioniert's“": "Tap “How it works”",
+  "Zum ersten Mal hier? So geht's:": "First time here? It's easy:",
+  "Rund um die Uhr geöffnet": "Open around the clock",
+  "Bezahlt wird bar in die Kassa": "Pay cash into the cash box",
+  "Frisch vom Feld und aus der Region": "Fresh from the field and the region",
+  "Mehr unter „Neuigkeiten & Presse“": "More under “News & Press”",
+  "Aktuell:": "Latest:",
   // Jahreszeiten-Grüße
   "Der Frühling ist da!": "Spring is here!",
   "Frohe Ostern!": "Happy Easter!",
@@ -303,10 +308,6 @@ const ENGLISCH = {
   "Zur Startseite": "To the start screen",
   // Bildschirmschoner
   "Zum Einkaufen bitte antippen": "Tap to start shopping",
-  "Willkommen bei Bachl's Feldgemüse": "Welcome to Bachl's Feldgemüse",
-  "Selbstbedienung rund um die Uhr": "Self-service around the clock",
-  "Jetzt frisch": "Fresh now",
-  "Vom Lager": "From storage",
   "Saison im {monat}": "In season in {monat}",
   "Neu im Laden": "New in the shop",
   "Beliebt bei uns": "Customer favourites",
@@ -358,6 +359,7 @@ function uebersetzeSeite() {
     tausche(e, (x) => x.placeholder, (x, v) => (x.placeholder = v), "dePh"));
   document.querySelectorAll("[data-i18n-aria]").forEach((e) =>
     tausche(e, (x) => x.getAttribute("aria-label"), (x, v) => x.setAttribute("aria-label", v), "deAria"));
+  if (sprachWechselBereit) zeichneNeuTeaser();
   document.querySelectorAll("[data-sprache-knopf]").forEach((b) => {
     b.textContent = sprache === "de" ? "English" : "Deutsch";
     b.lang = sprache === "de" ? "en" : "de";
@@ -1520,6 +1522,7 @@ async function ladeSeiten() {
       so_gehts: daten.so_gehts || null,
       so_gehts_en: daten.so_gehts_en || null,
     };
+    zeichneNeuTeaser();
     if (!soGehtsLinkGeprueft) {
       soGehtsLinkGeprueft = true;
       if (location.hash === "#so-gehts") zeigeSeite("so-gehts");
@@ -1941,8 +1944,8 @@ async function ladeInhalte() {
     rezeptEinst = typeof inhalte.rezept_der_woche === "string" ? inhalte.rezept_der_woche.trim() : "";
     bestimmeRezeptDerWoche();
     herkunftEinst = inhalte.herkunft && typeof inhalte.herkunft === "object" ? inhalte.herkunft : null;
-    setzeTeaser("teaser-neu", inhalte.neu_im_laden);
     neuImLaden = typeof inhalte.neu_im_laden === "string" ? inhalte.neu_im_laden : "";
+    zeichneNeuTeaser();
     einsatzAuszahlen = inhalte.einsatz_auszahlen === true;
     kinderEinstellen(inhalte.kinderecke);
     // "Über uns" auf der Startseite: "startseite": { "ueber_uns_zeigen": false } blendet den Knopf aus
@@ -1979,6 +1982,13 @@ function bestimmeRezeptDerWoche() {
     rezeptDerWoche = auswahl.length ? auswahl[woche % auswahl.length].titel : "";
   }
   setzeTeaser("teaser-rezept", rezeptDerWoche);
+}
+
+// Kachel "Neuigkeiten & Presse": "Neu im Laden: …" aus inhalte.json – ist das leer, der neueste Beitrag
+function zeichneNeuTeaser() {
+  const neuester = geschichten.sichtbar && geschichten.neuigkeiten.length ? geschichten.neuigkeiten[0].titel : "";
+  $("teaser-neu-titel").textContent = t(neuImLaden.trim() ? "Neu im Laden:" : "Aktuell:");
+  setzeTeaser("teaser-neu", neuImLaden.trim() || neuester);
 }
 
 function setzeTeaser(id, text) {
@@ -2107,83 +2117,99 @@ function folienLogo(klasse) {
   return bild;
 }
 
-function folieWillkommen() {
-  const inhalt = neu("div", "folie-inhalt");
-  inhalt.append(
-    folienLogo("folie-logo"),
-    neu("h2", "folie-titel", t("Willkommen bei Bachl's Feldgemüse")),
-    neu("p", "folie-text", t("Selbstbedienung rund um die Uhr"))
-  );
-  if (aktuellerGruss && aktuellesThema !== "advent") inhalt.append(neu("p", "folie-gruss", t(aktuellerGruss)));   // Advent hat eine eigene Folie
+// Alle Folien sind "Plakate": links (hoch: oben) ein farbiges Feld mit Bild, rechts der Text.
+function plakat(farbe, bild, ...text) {
+  const inhalt = neu("div", "folie-inhalt plakat plakat-" + farbe);
+  const feld = neu("div", "plakat-bild");
+  feld.append(...bild);
+  const box = neu("div", "plakat-text");
+  box.append(...text.filter(Boolean));
+  inhalt.append(feld, box);
+  return inhalt;
+}
+// Breites Plakat ohne Bildfeld: Überschrift oben, darunter Karten nebeneinander
+function plakatBreit(titel, ...rest) {
+  const inhalt = neu("div", "folie-inhalt plakat plakat-breit");
+  inhalt.append(neu("h2", "folie-titel", titel), ...rest);
   return inhalt;
 }
 
+function folieWillkommen() {
+  const punkte = neu("ul", "folie-punkte");
+  ["Rund um die Uhr geöffnet", "Bezahlt wird bar in die Kassa", "Frisch vom Feld und aus der Region"].forEach((p) => punkte.append(neu("li", "", t(p))));
+  return plakat("gruen", [folienLogo("folie-logo")],
+    neu("h2", "folie-titel", t("Willkommen in unserem Hofladen!")), punkte,
+    aktuellerGruss && aktuellesThema !== "advent" ? neu("p", "folie-gruss", t(aktuellerGruss)) : null);   // Advent hat eine eigene Folie
+}
+
+// Icon zu einem Namen aus saison.json: "Zwiebel" → Icon von "Zwiebel gelb"
+function saisonIcon(name) {
+  const treffer = produktIcons[name] ? name : alleProduktNamen.find((n) => produktIcons[n] && n.startsWith(name));
+  return treffer ? produktIcons[treffer] : "";
+}
 function folieSaison() {
   const m = aktuellerMonat();
-  const gruppen = [
-    ["frisch", "Jetzt frisch", "chip-frisch"],
-    ["lager", "Vom Lager", "chip-lager"],
-  ].map(([art, titel, klasse]) => {
-    const namen = saison.produkte.filter((p) => saisonArt(p, m) === art && !ausverkauft(p.name)).map((p) => p.name);
-    if (!namen.length) return null;
-    const gruppe = neu("div", "folie-gruppe");
-    const chips = neu("div", "folie-chips");
-    namen.forEach((n) => chips.append(neu("span", `chip chip-gross ${klasse}`, saisonName(n))));
-    gruppe.append(neu("h3", "", t(titel)), chips);
-    return gruppe;
-  }).filter(Boolean);
-  if (!gruppen.length) return null;
-  const inhalt = neu("div", "folie-inhalt");
-  const saisonBox = neu("div", "folie-saison");
-  saisonBox.append(...gruppen);
-  inhalt.append(neu("span", "folie-label", t("Saison im {monat}", { monat: monatName(m) })), saisonBox);
-  return inhalt;
+  const reihe = neu("div", "folie-saison");
+  ["frisch", "lager"].forEach((art) => saison.produkte
+    .filter((p) => saisonArt(p, m) === art && !ausverkauft(p.name))
+    .forEach((p) => {
+      const karte = neu("div", "folie-frucht");
+      const icon = saisonIcon(p.name);
+      if (icon) karte.append(iconSvg(icon, ""));
+      karte.append(neu("strong", "", saisonName(p.name)), neu("span", "chip chip-" + art, t(art === "frisch" ? "frisch" : "vom Lager")));
+      reihe.append(karte);
+    }));
+  if (!reihe.children.length) return null;
+  return plakatBreit(t("Saison im {monat}", { monat: monatName(m) }), reihe);
 }
 
 function folieRezept() {
   const titel = (rezeptDerWoche || "").trim();
   if (!titel) return null;
   const r = rezepte.find((x) => x.titel.trim() === titel);
-  const inhalt = neu("div", "folie-inhalt");
-  inhalt.append(neu("span", "folie-label", t("Rezept der Woche")));
+  let bild = [];
+  const icons = neu("div", "folie-icons");
+  ((r && r.zutaten) || [])
+    .map((z) => produktIcons[z.produkt])
+    .filter((icon, i, alle) => icon && alle.indexOf(icon) === i)
+    .slice(0, 4)
+    .forEach((icon) => icons.append(iconSvg(icon, "folie-icon")));
+  bild = [icons];
   if (r && r.foto) {
-    const bild = neu("img", "folie-foto");
-    bild.src = r.foto;
-    bild.alt = "";
-    bild.addEventListener("error", () => bild.remove());
-    inhalt.append(bild);
-  } else if (r) {
-    const icons = neu("div", "folie-icons");
-    (r.zutaten || [])
-      .map((z) => produktIcons[z.produkt])
-      .filter((icon, i, alle) => icon && alle.indexOf(icon) === i)
-      .slice(0, 5)
-      .forEach((icon) => icons.append(iconSvg(icon, "folie-icon")));
-    if (icons.children.length) inhalt.append(icons);
+    const foto = neu("img", "folie-foto");
+    foto.src = r.foto;
+    foto.alt = "";
+    foto.addEventListener("error", () => foto.replaceWith(icons));
+    bild = [foto];
   }
-  inhalt.append(neu("h2", "folie-titel", titel));
-  if (r && r.kurz) inhalt.append(neu("p", "folie-text", r.kurz));
   const meta = r ? [r.dauer, r.portionen].filter(Boolean).join(" · ") : "";
-  if (meta) inhalt.append(neu("p", "folie-meta", meta));
-  return inhalt;
+  return plakat("orange", bild,
+    neu("span", "folie-label", t("Rezept der Woche")), neu("h2", "folie-titel", titel),
+    r && r.kurz ? neu("p", "folie-text", r.kurz) : null, meta ? neu("p", "folie-meta", meta) : null);
 }
 
 function folieNeu() {
   const text = (neuImLaden || "").trim();
   if (!text) return null;
-  const inhalt = neu("div", "folie-inhalt");
-  inhalt.append(neu("span", "folie-label", t("Neu im Laden")));
   // Kommt ein Produktname im Text vor (z. B. "Pak Choi aus eigenem Anbau")? Dann dessen Icon zeigen.
   const treffer = alleProduktNamen
     .filter((n) => produktIcons[n] && text.toLowerCase().includes(n.toLowerCase()))
-    .sort((a, b) => b.length - a.length)[0];
-  if (treffer) {
-    const icons = neu("div", "folie-icons");
-    icons.append(iconSvg(produktIcons[treffer], "folie-icon"));
-    inhalt.append(icons);
-  }
-  inhalt.append(neu("h2", "folie-titel", text));
-  return inhalt;
+    .sort((x, y) => y.length - x.length)[0];
+  return plakat("gruen", [iconSvg(treffer ? produktIcons[treffer] : "schritt-ware", "folie-icon-gross")],
+    neu("span", "folie-label", t("Neu im Laden")), neu("h2", "folie-titel", text));
+}
+
+// Neuigkeiten & Presse: jedes Mal ein anderer der drei obersten Beiträge
+let newsNr = 0;
+function folieNews() {
+  const liste = geschichten.sichtbar ? geschichten.neuigkeiten.slice(0, 3) : [];
+  if (!liste.length) return null;
+  const g = liste[newsNr++ % liste.length];
+  const icon = g.art === "Presse" ? "erdaepfel" : "schritt-ware";
+  return plakat("braun", [iconSvg(icon, "folie-icon-gross")],
+    neu("span", "folie-label", [g.art, datumText(g.datum)].filter(Boolean).join(" · ")),
+    neu("h2", "folie-titel folie-titel-lang", g.titel), g.kurz ? neu("p", "folie-text", g.kurz) : null,
+    neu("p", "folie-meta", t("Mehr unter „Neuigkeiten & Presse“")));
 }
 
 function folieProdukte() {
@@ -2194,12 +2220,8 @@ function folieProdukte() {
   const groesse = Math.ceil(beliebt.length / seiten);
   const nr = produktSeite % seiten;
   produktSeite++;
-  const auswahl = beliebt.slice(nr * groesse, nr * groesse + groesse);
-
-  const inhalt = neu("div", "folie-inhalt");
   const raster = neu("div", "folie-produkte");
-  raster.style.gridTemplateColumns = `repeat(${auswahl.length}, minmax(0, 1fr))`;
-  auswahl.forEach((p) => {
+  beliebt.slice(nr * groesse, nr * groesse + groesse).forEach((p) => {
     const karte = neu("div", "folie-karte");
     const bildBox = neu("div", "folie-bild");
     const alsIcon = () => bildBox.replaceChildren(...(p.icon ? [iconSvg(p.icon, "")] : []));
@@ -2216,27 +2238,28 @@ function folieProdukte() {
     if (p.variabel) karte.append(neu("p", "folie-preis", t("Preis steht am Produkt")));
     p.groessen.slice(0, 2).forEach((g) => {
       const zeile = neu("p", "folie-preis");
-      zeile.append(neu("span", "", einheitText(g.einheit) + " · "), document.createTextNode(euro(g.cent)));
+      zeile.append(neu("span", "", einheitText(g.einheit)), document.createTextNode(euro(g.cent)));
       karte.append(zeile);
     });
     raster.append(karte);
   });
-  inhalt.append(neu("span", "folie-label", t("Beliebt bei uns")), raster);
-  return inhalt;
+  return plakatBreit(t("Beliebt bei uns"), raster);
 }
 
+// Erklärt den Ablauf direkt auf der Folie (Schritte aus geschichten.json → "so_gehts")
 function folieSoGehts() {
-  const schritte = soGehtsSchritte(soGehtsDaten());
+  const schritte = soGehtsSchritte(soGehtsDaten()).slice(0, 4);
   if (!schritte.length) return null;
-  const inhalt = neu("div", "folie-inhalt");
-  const icons = neu("div", "folie-icons");
-  schritte.slice(0, 4).forEach((s) => icons.append(iconSvg(s.icon || "frage", "folie-icon")));
-  inhalt.append(neu("span", "folie-label", t("Zum ersten Mal hier?")), icons,
-    neu("h2", "folie-titel", t("Tippen Sie auf „So funktioniert's“")));
-  return inhalt;
+  const reihe = neu("div", "folie-schritte");
+  schritte.forEach((s, i) => {
+    const karte = neu("div", "folie-schritt");
+    karte.append(neu("span", "folie-nr", String(i + 1)), iconSvg(s.icon || "frage", ""), neu("strong", "", s.titel));
+    reihe.append(karte);
+  });
+  return plakatBreit(t("Zum ersten Mal hier? So geht's:"), reihe);
 }
 
-const FOLIEN = [folieWillkommen, folieAdvent, folieSoGehts, folieSaison, folieRezept, folieNeu, folieProdukte];
+const FOLIEN = [folieWillkommen, folieAdvent, folieSoGehts, folieProdukte, folieRezept, folieNews, folieSaison, folieNeu];
 
 const zufall = (min, max) => (min + Math.random() * (max - min)).toFixed(1);
 
@@ -2250,7 +2273,7 @@ function naechsteFolie() {
   }
   if (!inhalt) return;
   // Inhalt und Fußzeile jedes Mal ein Stück verschieben, damit nichts einbrennt
-  inhalt.style.transform = `translate(${zufall(-3, 3)}vw, ${zufall(-2.5, 2.5)}vh)`;
+  inhalt.style.transform = `translate(${zufall(-1.5, 1.5)}vw, ${zufall(-0.8, 0.8)}vh)`;
   schonerFuss.style.transform = `translate(${zufall(-2, 2)}vw, ${zufall(-0.8, 0.8)}vh)`;
 
   const folie = neu("div", "folie");
@@ -2470,14 +2493,12 @@ function countdownText(datum) {
 // Folie im Bildschirmschoner
 function folieAdvent() {
   if (aktuellesThema !== "advent") return null;
-  const inhalt = neu("div", "folie-inhalt");
   const bild = neu("div", "folie-kerzen");
   bild.innerHTML = adventBild(heute());
-  inhalt.append(bild, neu("h2", "folie-titel", t(aktuellerGruss)));
-  const text = countdownText(heute()) || t(istNeujahr(heute())
-    ? "Wir wünschen alles Gute im neuen Jahr!" : "Wir wünschen Ihnen schöne Feiertage!");
-  inhalt.append(neu("p", "folie-text", text));
-  return inhalt;
+  const wunsch = t(istNeujahr(heute()) ? "Wir wünschen alles Gute im neuen Jahr!" : "Wir wünschen Ihnen schöne Feiertage!");
+  const rest = countdownText(heute());
+  return plakat("rot", [bild], neu("h2", "folie-titel", t(aktuellerGruss)),
+    neu("p", "folie-text", wunsch), rest ? neu("p", "start-countdown folie-countdown", rest) : null);
 }
 
 function wendeJahreszeitAn() {
@@ -3030,6 +3051,7 @@ document.querySelectorAll("[data-sprache-knopf]").forEach((b) =>
 
 // ===== Start =====
 uebersetzeSeite();
+sprachWechselBereit = true;
 ladeProdukte();
 ladeInhalte();
 ladeSeiten();

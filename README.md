@@ -145,13 +145,15 @@ nur (es wird dabei kein Knopf gedrückt). Einstellungen in **`inhalte.json`**:
 
 Die Folien (leere werden übersprungen):
 
-1. Logo und „Willkommen bei Bachl's Feldgemüse – Selbstbedienung rund um die Uhr“
-2. „Jetzt frisch“ / „Vom Lager“ im aktuellen Monat (aus `saison.json`)
-3. „Rezept der Woche“ (Titel aus `inhalte.json`, Text und Dauer aus `rezepte.json`;
-   ein Foto erscheint, wenn beim Rezept `"foto": "bilder/…jpg"` steht)
-4. „Neu im Laden“ (aus `inhalte.json`)
-5. Beliebte Produkte mit Bild und Preis, 3–4 auf einmal (`"beliebt": true` und
-   `"verfuegbar": true` in `products.json`)
+1. Willkommen mit Logo
+2. Advent-Gruß mit Kerzen und Countdown (nur im Advent-Look)
+3. „Zum ersten Mal hier? So geht's:“ mit den 4 Schritten (aus `geschichten.json` → `so_gehts`)
+4. Beliebte Produkte mit Bild und Preis, 3–4 auf einmal (`"beliebt": true` in `products.json`)
+5. „Rezept der Woche“ (ein Foto erscheint, wenn beim Rezept `"foto": "bilder/…jpg"` steht)
+6. Einer der drei obersten Beiträge aus „Neuigkeiten & Presse“ (nur bei `"neuigkeiten_sichtbar": true`)
+7. Was gerade Saison hat (aus `saison.json`, ohne ausverkaufte Produkte)
+8. „Neu im Laden“ (aus `inhalte.json`; leer lassen = keine Folie, und die Kachel „Neuigkeiten & Presse“
+   zeigt stattdessen den neuesten Beitrag). Die neuesten Beiträge in `geschichten.json` immer ganz oben eintragen.
 
 Gut zu wissen:
 

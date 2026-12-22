@@ -1,6 +1,6 @@
 {
   "rezept_der_woche": "automatisch",
-  "neu_im_laden": "Pak Choi aus eigenem Anbau",
+  "neu_im_laden": "",
   "einsatz_auszahlen": false,
   "kinderecke": { "aktiv": false, "kinder_minuten": 3 },
   "startseite": { "ueber_uns_zeigen": false },

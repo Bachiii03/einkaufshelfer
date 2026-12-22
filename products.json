@@ -4,7 +4,7 @@
       "groessen": [ { "einheit": "1 Stück", "preis": 1.50 } ] },
     { "name": "Chinakohl violett", "name_en": "Napa cabbage, purple", "icon": "chinakohl-violett", "kategorie": "Gemüse", "beliebt": false, "verfuegbar": true,
       "groessen": [ { "einheit": "1 Stück", "preis": 2.00 } ] },
-    { "name": "Pak Choi", "name_en": "Pak choi", "icon": "pak-choi", "kategorie": "Gemüse", "beliebt": false, "verfuegbar": true,
+    { "name": "Pak Choi", "name_en": "Pak choi", "icon": "pak-choi", "kategorie": "Gemüse", "beliebt": false, "verfuegbar": false,
       "groessen": [ { "einheit": "1 Stück", "preis": 1.80 } ] },
     { "name": "Erdäpfel", "name_en": "Potatoes", "icon": "erdaepfel", "kategorie": "Gemüse", "beliebt": true, "verfuegbar": true,
       "groessen": [ { "einheit": "2 kg", "preis": 3.00 }, { "einheit": "5 kg", "preis": 6.00 } ] },

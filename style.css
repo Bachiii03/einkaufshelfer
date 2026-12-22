@@ -2272,3 +2272,151 @@ html[data-thema="advent"] .schoner-fuss { padding-bottom: 19vh; }
 
 /* Leergut-Zeile: Abstand zum grünen Balken */
 @media (min-width: 800px) { .zeile.zeile-leergut { padding-left: 8px; } }
+
+
+/* ===== Bildschirmschoner: Plakate =====
+   Jede Folie ist eine große Papierkarte – aus ein paar Metern Entfernung lesbar. Schnee fällt dahinter. */
+.schoner .schnee { z-index: 0; }
+.folie, html[data-thema="advent"] .folie { padding: 4vh 5vw 2vh; }
+html[data-thema="advent"] .folie { padding-top: 88px; }
+.plakat {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0;
+  width: 100%;
+  max-width: 1240px;
+  height: 100%;
+  max-height: 640px;
+  overflow: hidden;
+  border: 3px solid var(--tinte);
+  border-radius: 24px;
+  background: var(--papier);
+  box-shadow: 8px 8px 0 var(--tinte);
+  text-align: left;
+}
+.plakat-bild { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 3vh 2vw; border-right: 3px solid var(--tinte); }
+.plakat-gruen .plakat-bild { background: #CFE0BC; }
+.plakat-rot .plakat-bild { background: #F3D3B8; }
+.plakat-orange .plakat-bild { background: #F6CF8B; }
+.plakat-braun .plakat-bild { background: var(--kraft); }
+.plakat-text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2vh; min-width: 0; padding: 3vh 3vw; }
+.plakat .folie-titel { font-size: clamp(32px, 6.6vmin, 72px); line-height: 1.06; }
+.plakat .folie-titel-lang { font-size: clamp(28px, 5.4vmin, 58px); }
+.plakat .folie-text { font-size: clamp(20px, 3.4vmin, 36px); color: var(--tinte); }
+.plakat .folie-meta { font-size: clamp(18px, 2.9vmin, 30px); }
+.plakat .folie-label { box-shadow: none; font-size: clamp(17px, 2.7vmin, 28px); }
+.plakat .folie-logo, html[data-thema="advent"] .plakat .folie-logo { width: 100%; height: auto; max-width: 420px; max-height: 100%; object-fit: contain; }
+.folie-kerzen { width: 100%; }
+.folie-kerzen svg { width: 100%; height: auto; max-height: 38vh; }
+.folie-countdown { font-size: clamp(19px, 3.2vmin, 32px); padding: 6px 20px; }
+.folie-icon-gross { width: min(26vmin, 80%); height: auto; aspect-ratio: 1; }
+.plakat .folie-icons { display: grid; grid-template-columns: repeat(2, auto); gap: 3vmin; }
+.plakat .folie-icon { width: 17vmin; height: 17vmin; }
+.plakat .folie-foto { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
+.folie-punkte { list-style: none; margin: 0; padding: 0; font-size: clamp(20px, 3.4vmin, 36px); font-weight: 600; line-height: 1.25; }
+.folie-punkte li { position: relative; padding: .28em 0 .28em 1.5em; }
+.folie-punkte li::before { content: "✓"; position: absolute; left: 0; color: var(--gruen); font-weight: 700; }
+
+.plakat-breit { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh; padding: 3vh 2.5vw; text-align: center; }
+.folie-schritte, .plakat .folie-produkte, .plakat .folie-saison { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: stretch; justify-content: center; gap: 1.6vw; width: 100%; }
+.folie-schritt, .folie-frucht, .plakat .folie-karte {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 290px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4vh;
+  padding: 2.4vh .8vw 2vh;
+  border: 2px solid var(--tinte);
+  border-radius: 16px;
+  background: var(--papier-hell);
+  box-shadow: none;
+}
+.folie-schritt svg { width: 16vmin; height: 16vmin; }
+.folie-schritt strong { font-family: var(--schrift-titel); font-size: clamp(20px, 3.4vmin, 36px); line-height: 1.1; }
+.folie-nr {
+  position: absolute; top: -14px; left: -8px;
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border: 2px solid var(--tinte); border-radius: 50%;
+  background: var(--gruen); color: var(--weiss);
+  font-family: var(--schrift-titel); font-weight: 700; font-size: 26px;
+}
+.folie-frucht svg { width: min(13vmin, 90%); height: auto; aspect-ratio: 1; }
+.folie-frucht strong { font-size: clamp(17px, 2.7vmin, 28px); line-height: 1.1; }
+.folie-frucht .chip { margin-top: auto; font-size: clamp(14px, 2vmin, 20px); padding: 2px 10px; }
+.plakat .folie-bild { height: 17vmin; background: none; }
+.plakat .folie-bild svg { width: 16vmin; height: 16vmin; }
+.plakat .folie-karte h3 { font-size: clamp(20px, 3.2vmin, 34px); }
+.plakat .folie-preis { font-size: clamp(20px, 3.4vmin, 36px); font-family: var(--schrift-titel); }
+.plakat .folie-preis span { display: inline-block; margin-right: .5em; font-family: var(--schrift-text); font-size: .72em; }
+.plakat .folie-karte .folie-preis:first-of-type { margin-top: auto; }
+
+/* Aufforderung unten sieht aus wie ein großer Knopf */
+.schoner-fuss { padding: 1.5vh 4vw 4vh; }
+html[data-thema="advent"] .schoner-fuss { padding-bottom: 10vh; }
+html[data-thema="advent"] .deko-schoner .deko-rand { height: 17vh; background-size: auto 17vh; }
+.schoner-fuss p {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 34px 10px 22px;
+  border: 3px solid var(--tinte);
+  border-radius: 18px;
+  background: var(--orange);
+  color: var(--tinte);
+  font-size: clamp(25px, 4.6vmin, 48px);
+  line-height: 1.1;
+  box-shadow: 6px 6px 0 var(--tinte);
+  animation: bitte-tippen 3.6s ease-in-out infinite;
+}
+.schoner-fuss p svg { flex: none; width: 1.7em; height: 1.7em; }
+@keyframes bitte-tippen { 0%, 70%, 100% { transform: none; } 80% { transform: scale(1.045); } 90% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .schoner-fuss p { animation: none; } }
+
+@media (orientation: portrait) {
+  .plakat { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 2fr) minmax(0, 3fr); max-height: 820px; }
+  .plakat-bild { border-right: 0; border-bottom: 3px solid var(--tinte); }
+  .plakat-text { align-items: center; text-align: center; }
+  .folie-punkte { text-align: left; }
+  .folie-kerzen svg { max-height: 24vh; }
+  .plakat .folie-logo, html[data-thema="advent"] .plakat .folie-logo { width: auto; height: 100%; }
+  .plakat .folie-icons { grid-template-columns: repeat(4, auto); }
+  .plakat-breit { display: flex; }
+  .folie-schritte, .plakat .folie-produkte { display: grid !important; grid-template-columns: repeat(2, minmax(0, 290px)) !important; gap: 22px; }
+  .plakat .folie-saison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .schoner-fuss p svg { display: none; }
+  .schoner-fuss p { padding: 10px 18px; font-size: 21px; }
+  html[data-thema="advent"] .folie { padding-top: 66px; }
+  .plakat .folie-titel { font-size: 27px; }
+  .folie-nr { top: -8px; width: 34px; height: 34px; font-size: 19px; }
+}
+
+/* Plakate: Bildfeld füllt die ganze Höhe, Karten nutzen den freien Platz */
+.plakat { align-items: stretch; }
+.plakat-breit { align-items: center; }
+.plakat-breit .folie-schritte, .plakat-breit .folie-produkte, .plakat-breit .folie-saison { flex: 1 1 auto; min-height: 0; }
+.folie-schritt, .folie-frucht, .plakat .folie-karte { justify-content: center; }
+.folie-schritt strong { font-size: clamp(17px, min(3.2vmin, 2.1vw), 32px); }
+.folie-frucht .chip { margin-top: 0; }
+.plakat .folie-karte .folie-preis:first-of-type { margin-top: 0; }
+@media (orientation: landscape) {
+  .folie-schritt svg, .plakat .folie-bild svg { width: 19vmin; height: 19vmin; max-width: 100%; }
+  .plakat .folie-bild { height: 20vmin; }
+}
+@media (orientation: portrait) {
+  .plakat .folie-logo, html[data-thema="advent"] .plakat .folie-logo { height: 24vh; }
+  .folie-schritt strong { font-size: clamp(16px, 3.4vmin, 32px); }
+  .folie-schritt, .folie-frucht, .plakat .folie-karte { padding: 1vh 8px; gap: .7vh; }
+  .folie-schritt svg, .plakat .folie-bild svg { width: 13vmin; height: 13vmin; }
+  .plakat .folie-bild { height: 13.5vmin; }
+  .plakat .folie-saison { grid-auto-rows: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .plakat .folie-logo, html[data-thema="advent"] .plakat .folie-logo { height: 18vh; }
+  .plakat .folie-label { font-size: 15px; padding: 4px 12px; }
+}

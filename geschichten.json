@@ -1,17 +1,57 @@
 {
-  "neuigkeiten_sichtbar": false,
+  "neuigkeiten_sichtbar": true,
 
   "neuigkeiten": [
     {
-      "titel": "Michael Bachl ist neuer Obmann der IG Erdäpfelbau",
+      "titel": "Winter im Hofladen: Das gibt es jetzt",
+      "art": "Hofladen",
+      "datum": "2026-12-22",
+      "kurz": "Chinakohl, Erdäpfel, Zwiebel, Kürbis und Äpfel – und acht neue Rezepte für kalte Tage.",
+      "text": [
+        "Auch im Winter ist unser Hofladen gut gefüllt. Chinakohl gibt es im Dezember noch frisch, danach aus dem Lager. Erdäpfel, Zwiebel, Knoblauch, Speisekürbis und Äpfel kommen jetzt ebenfalls vom Lager.",
+        "Die Saison für Pak Choi ist für heuer vorbei. Im Herbst ist er wieder da.",
+        "Passend zur Jahreszeit haben wir acht neue Rezepte gesammelt: vom Erdäpfelgulasch über Erdäpfelpuffer mit Apfelmus bis zum heißen Apfelpunsch ohne Alkohol. Sie finden sie auf der Startseite unter „Rezepte“. Die Zutaten aus dem Hofladen legen Sie dort mit einem Tipp gleich in den Warenkorb.",
+        "Was wann Saison hat, zeigt Ihnen unser Saisonkalender auf der Startseite."
+      ]
+    },
+    {
+      "titel": "Neu im Hofladen: der Einkaufshelfer",
+      "art": "Neuigkeit",
+      "datum": "2026-11-23",
+      "kurz": "Produkte antippen, Summe sehen, in die Kassa legen – unser Tablet rechnet für Sie zusammen.",
+      "text": [
+        "In unserem Hofladen hilft Ihnen jetzt ein Tablet beim Zusammenrechnen: Tippen Sie die Produkte an, die Sie mitnehmen, und der Einkaufshelfer zeigt Ihnen, wie viel Sie in die Kassa legen. Auf Wunsch rechnet er auch gleich das Wechselgeld aus.",
+        "Für Produkte ohne fixen Preis – zum Beispiel einen Speisekürbis – tippen Sie den Preis ein, der am Produkt steht. Leere Flaschen und Gläser ziehen Sie mit „Leergut zurückgeben“ einfach ab.",
+        "Der Einkaufshelfer funktioniert auch auf Ihrem eigenen Handy.",
+        "Etwas war leer oder ausverkauft? Nach dem Einkauf können Sie es mit wenigen Tipps melden. Die Meldung kommt direkt per E-Mail zu uns."
+      ]
+    },
+    {
+      "titel": "Kleine Knollen, voller Geschmack: die Erdäpfelernte 2026",
+      "art": "Presse",
+      "datum": "2026-10-05",
+      "kurz": "Hitze und Trockenheit haben die Erdäpfelernte in Österreich stark schrumpfen lassen. Was Michael Bachl dazu sagt.",
+      "text": [
+        "2026 war für den Erdäpfelbau in Österreich ein schweres Jahr. Laut einer Schätzung der Statistik Austria wurden rund 468.000 Tonnen geerntet. In einem durchschnittlichen Jahr sind es etwa 700.000 Tonnen, im sehr guten Jahr 2025 waren es 813.000.",
+        "Der Grund: Ab Juni machten Hitze und Trockenheit den Pflanzen zu schaffen, und der Regen im September kam zu spät. Dazu kamen Schäden durch den Drahtwurm: Das ist die Larve des Schnellkäfers, die sich in die Knollen frisst.",
+        "Beim Erntegespräch in Niederfellabrunn nahm Michael Bachl als Obmann der Interessengemeinschaft Erdäpfelbau (IGE) Stellung. Er wünscht sich vom Handel faire Preise für heimische Erdäpfel und dass nicht zu früh auf ausländische Ware gesetzt wird.",
+        "Für die Küche heißt das: Heuer sind manche Erdäpfel kleiner oder anders geformt als gewohnt. Am Geschmack ändert das nichts."
+      ],
+      "zitat": {
+        "text": "Auch kleinere Knollen schmecken genauso gut wie große.",
+        "von": "Michael Bachl, Obmann der IGE"
+      },
+      "quelle": "GABOT, 5. Oktober 2026; ORF.at, 4. Dezember 2026 (Zahlen: Statistik Austria)"
+    },
+    {
+      "titel": "Im Interview: Wie geht es mit dem Erdäpfelbau weiter?",
       "art": "Presse",
       "datum": "2026-03-04",
-      "kurz": "Im Interview mit top agrar spricht Michael über Kosten, Herkunft und die Zukunft des Erdäpfelbaus.",
+      "kurz": "Mit top agrar spricht Michael Bachl über Kosten, Herkunft und den Klimawandel im Weinviertel.",
       "text": [
-        "Michael Bachl führt bei uns in Streitdorf den familieneigenen Betrieb in nächster Generation weiter – mit Schwerpunkt auf Erdäpfeln und Gemüse. Seit Kurzem ist er außerdem Obmann der Interessengemeinschaft Erdäpfelbau (IGE). Die IGE wurde 1994 gegründet und vertritt rund 550 Mitgliedsbetriebe.",
-        "Im Interview mit dem Fachmagazin top agrar erklärt er, warum in Österreich 2026 wohl weniger Erdäpfel angebaut werden: hohe Vorinvestitionen, Risiken über das ganze Jahr und Preise, die im Speisebereich derzeit nicht kostendeckend sind. Er rechnet mit einem Rückgang der Fläche im höheren einstelligen Prozentbereich.",
-        "Ein zentrales Anliegen ist ihm die Herkunftskennzeichnung: Bei frischen Erdäpfeln gibt es das AMA-Gütesiegel, bei verarbeiteten Produkten und in der Gastronomie sei aber noch viel zu tun.",
-        "Auch der Klimawandel ist ein Thema. Er trifft die traditionellen Erdäpfelbetriebe im Weinviertel besonders hart – Bewässerungsmöglichkeiten wären hier ein wichtiger Schritt."
+        "Hohe Kosten im Voraus, Risiko über das ganze Jahr und Preise, die bei Speiseerdäpfeln nicht kostendeckend sind: Im Interview mit dem Fachmagazin top agrar erklärte Michael Bachl im März, warum viele Betriebe weniger Erdäpfel anbauen wollen.",
+        "Besonders wichtig ist ihm die Herkunftskennzeichnung. Bei frischen Erdäpfeln hilft das AMA-Gütesiegel. Bei verarbeiteten Produkten und in der Gastronomie sieht er noch viel zu tun.",
+        "Auch der Klimawandel ist ein Thema. Er trifft die Erdäpfelbetriebe im Weinviertel besonders hart. Möglichkeiten zur Bewässerung wären hier ein wichtiger Schritt."
       ],
       "zitat": {
         "text": "Die Konsumentinnen und Konsumenten haben ein Recht zu wissen wo ihre Lebensmittel gewachsen sind und verarbeitet wurden.",
@@ -20,15 +60,20 @@
       "quelle": "top agrar Österreich, Interview von Roland Pittner, 4. März 2026"
     },
     {
-      "titel": "Neu im Hofladen: der Einkaufshelfer",
-      "art": "Neuigkeit",
-      "datum": "2026-11-23",
-      "kurz": "Produkte antippen, Summe sehen, in die Kassa legen – unser Tablet rechnet für Sie zusammen.",
+      "titel": "Michael Bachl ist neuer Obmann der IG Erdäpfelbau",
+      "art": "Presse",
+      "datum": "2026-02-12",
+      "kurz": "Unser Betrieb in Streitdorf stellt den Obmann von rund 550 österreichischen Erdäpfelbetrieben.",
       "text": [
-        "Ab sofort hilft Ihnen in unserem Hofladen ein Tablet beim Zusammenrechnen: Einfach die Produkte antippen, die Sie mitnehmen, und der Einkaufshelfer zeigt Ihnen, wie viel Sie in die Kassa legen.",
-        "Für Produkte ohne fixen Preis – zum Beispiel einen Speisekürbis – tippen Sie den Preis ein, der am Produkt steht.",
-        "Etwas war leer oder ausverkauft? Nach dem Einkauf können Sie es mit wenigen Tipps melden. Die Meldung kommt direkt per E-Mail zu uns, und wir füllen so schnell wie möglich nach."
-      ]
+        "Michael Bachl aus Streitdorf wurde zum neuen Obmann der Interessengemeinschaft Erdäpfelbau (IGE) gewählt. Er folgt auf Franz Wanzenböck, der den Verband 20 Jahre lang geleitet hat.",
+        "Die IGE wurde 1994 gegründet und vertritt rund 550 Mitgliedsbetriebe. Gemeinsam mit der AMA-Marketing vergibt sie auch den „Goldenen Erdapfel“ für die besten Speiseerdäpfel des Landes.",
+        "Bei uns am Hof führt Michael den Familienbetrieb in nächster Generation weiter – mit Schwerpunkt auf Erdäpfeln und Gemüse."
+      ],
+      "zitat": {
+        "text": "Auf diesem starken Fundament werden wir weiter aufbauen.",
+        "von": "Michael Bachl über die Arbeit seines Vorgängers"
+      },
+      "quelle": "Landwirtschaftskammer Niederösterreich, 12. Februar 2026; IGE, „Goldener Erdapfel 2026“"
     },
     {
       "titel": "Vom Feld direkt in den Laden",
