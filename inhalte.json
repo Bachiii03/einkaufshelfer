@@ -1,10 +1,14 @@
 {
-  "rezept_der_woche": "Kürbiscremesuppe mit Kürbiskernöl",
+  "rezept_der_woche": "automatisch",
   "neu_im_laden": "Pak Choi aus eigenem Anbau",
   "einsatz_auszahlen": false,
   "kinderecke": { "aktiv": false, "kinder_minuten": 3 },
   "startseite": { "ueber_uns_zeigen": false },
   "google_bewertung": { "aktiv": true, "url": "https://g.page/r/CYj8Frv1_G9rEBM/review", "nur_bei_gut": true },
+  "herkunft": {
+    "aktiv": false,
+    "orte": ["2004 Niederhollabrunn", "2000 Stockerau", "2100 Korneuburg", "2020 Hollabrunn"]
+  },
   "bildschirmschoner": {
     "aktiv": true,
     "start_nach_sekunden": 90,
@@ -14,15 +18,15 @@
     "nacht_helligkeit": 0.45
   },
   "jahreszeiten": {
-    "aktiv": false,
+    "aktiv": true,
     "schnee": { "startseite": true, "bildschirmschoner": true, "anzahl": 22 },
     "themen": {
-      "winter": { "aktiv": true, "von": "01-07", "bis": "02-28" },
-      "fruehling": { "aktiv": true, "von": "03-01", "bis": "05-31" },
-      "ostern": { "aktiv": true, "automatisch": true },
-      "sommer": { "aktiv": true, "von": "06-01", "bis": "08-31" },
-      "herbst": { "aktiv": true, "von": "09-01", "bis": "10-14" },
-      "kuerbis": { "aktiv": true, "von": "10-15", "bis": "11-02" },
+      "winter": { "aktiv": false, "von": "01-07", "bis": "02-28" },
+      "fruehling": { "aktiv": false, "von": "03-01", "bis": "05-31" },
+      "ostern": { "aktiv": false, "automatisch": true },
+      "sommer": { "aktiv": false, "von": "06-01", "bis": "08-31" },
+      "herbst": { "aktiv": false, "von": "09-01", "bis": "10-14" },
+      "kuerbis": { "aktiv": false, "von": "10-15", "bis": "11-02" },
       "advent": { "aktiv": true, "automatisch": true, "bis": "01-06" }
     }
   }

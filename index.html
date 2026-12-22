@@ -84,6 +84,7 @@
   <!-- Gesamtsumme unten (nur am Handy – am Tablet steht sie im Warenkorb) -->
   <footer class="summe" aria-live="polite">
     <span id="summentext">Bitte 0,00 € in die Kassa legen</span>
+    <button id="summe-korb" type="button" class="summe-korb" hidden data-i18n>Warenkorb</button>
   </footer>
 
   <!-- Ziffernfeld für "Anderer Preis" -->
@@ -151,6 +152,7 @@
           <img class="danke-logo" src="bilder/logo-400.png" width="400" height="325" alt="Logo Bachl's Feldgemüse">
         </picture>
         <h2 id="danke-titel" data-i18n>Danke für Ihren Einkauf!</h2>
+        <p id="danke-gruss" class="danke-gruss" hidden></p>
         <p id="danke-vor" class="danke-text">Bitte legen Sie</p>
         <p id="danke-betrag" class="danke-betrag">0,00 €</p>
         <p id="danke-nach" class="danke-text">in die Kassa.</p>
@@ -169,7 +171,7 @@
           <button id="danke-neu" type="button" class="btn-haupt" data-i18n>Neuer Einkauf</button>
           <button id="danke-zurueck" type="button" class="btn-zweit" data-i18n>Zurück zum Einkauf</button>
         </div>
-        <p class="danke-countdown"><span data-i18n>Startet automatisch neu in</span> <strong id="danke-sekunden">20</strong> <span data-i18n>Sekunden.</span></p>
+        <p class="danke-countdown"><span data-i18n>Startet automatisch neu in</span> <strong id="danke-sekunden">60</strong> <span data-i18n>Sekunden.</span></p>
       </div>
 
       <div class="danke-rechts">
@@ -216,6 +218,26 @@
             </div>
           </div>
         </section>
+
+        <!-- Freiwillige Frage nach der Postleitzahl (inhalte.json → "herkunft"), nur am Laden-Tablet -->
+        <section id="herkunft" class="herkunft" aria-labelledby="herkunft-titel" hidden>
+          <h3 id="herkunft-titel"></h3>
+          <div id="herkunft-orte" class="herkunft-orte"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Andere Postleitzahl eintippen (Frage "Woher kommen Sie?" auf der Danke-Seite) -->
+  <div id="plz-dialog" class="overlay melden-overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="plz-titel">
+      <h2 id="plz-titel" data-i18n>Ihre Postleitzahl</h2>
+      <div id="plz-anzeige" class="anzeige plz-anzeige" aria-live="polite">_ _ _ _</div>
+      <p id="plz-fehler" class="fehler" role="alert"></p>
+      <div id="plz-ziffern" class="ziffern"></div>
+      <div class="dialog-knoepfe">
+        <button id="plz-abbrechen" type="button" class="btn-zweit" data-i18n>Abbrechen</button>
+        <button id="plz-ausland" type="button" class="btn-zweit" data-i18n>Nicht aus Österreich</button>
       </div>
     </div>
   </div>
@@ -242,7 +264,7 @@
   <!-- ===== Startseite: erster Bildschirm und Ziel nach jedem Zurücksetzen ===== -->
   <div id="start" class="start" role="region" aria-labelledby="start-titel">
     <!-- Jahreszeiten-Dekoration (hinter dem Inhalt, nur wenn ein Thema aktiv ist) -->
-    <div class="deko" aria-hidden="true"><span class="deko-ecke deko-links"></span><span class="deko-ecke deko-rechts"></span><span class="deko-rand"></span></div>
+    <div class="deko" aria-hidden="true"><span class="deko-ecke deko-links"></span><span class="deko-ecke deko-rechts"></span><span class="deko-rand"></span><span class="deko-girlande"></span></div>
     <!-- Schneefall im Winter/Advent: fällt HINTER Kacheln, Leiste und Knöpfen -->
     <div id="schnee-start" class="schnee schnee-start" aria-hidden="true"></div>
     <div class="start-inhalt">
@@ -254,7 +276,11 @@
         <div>
           <h1 id="start-titel" data-i18n>Willkommen in unserem Hofladen!</h1>
           <p class="start-untertitel" data-i18n>Selbstbedienung rund um die Uhr. Was möchten Sie tun?</p>
-          <p id="start-gruss" class="start-gruss" hidden></p>
+          <div class="start-gruss-zeile">
+            <span id="start-kerzen" class="kerzen" aria-hidden="true" hidden></span>
+            <p id="start-gruss" class="start-gruss" hidden></p>
+            <p id="start-countdown" class="start-countdown" hidden></p>
+          </div>
         </div>
         <button type="button" class="btn-sprache" data-sprache-knopf lang="en">English</button>
       </header>
@@ -400,7 +426,7 @@
       <img src="bilder/logo-400.png" width="400" height="325" alt="">
       <p data-i18n>Zum Einkaufen bitte antippen</p>
     </div>
-    <div class="deko deko-schoner" aria-hidden="true"><span class="deko-ecke deko-links"></span><span class="deko-ecke deko-rechts"></span></div>
+    <div class="deko deko-schoner" aria-hidden="true"><span class="deko-ecke deko-links"></span><span class="deko-ecke deko-rechts"></span><span class="deko-rand"></span><span class="deko-girlande"></span></div>
     <div id="schnee" class="schnee" aria-hidden="true"></div>
     <div id="schoner-dimmer" class="schoner-dimmer"></div>
   </div>

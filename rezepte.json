@@ -1,10 +1,218 @@
 {
   "rezepte": [
     {
+      "titel": "Erdäpfelpuffer mit Apfelmus",
+      "kurz": "Knusprig wie am Christkindlmarkt – mit selbst gemachtem Apfelmus.",
+      "dauer": "45 Min.",
+      "portionen": "4 Portionen",
+      "monate": [11,12,1,2],
+      "zutaten": [
+        { "menge": "1 kg", "text": "Erdäpfel", "produkt": "Erdäpfel" },
+        { "menge": "1", "text": "Zwiebel", "produkt": "Zwiebel gelb" },
+        { "menge": "2", "text": "Freilandeier", "produkt": "Freilandeier" },
+        { "menge": "3 EL", "text": "glattes Mehl" },
+        { "menge": "", "text": "Salz, Pfeffer" },
+        { "menge": "zum Braten", "text": "Rapsöl", "produkt": "Rapsöl" },
+        { "menge": "4", "text": "Äpfel", "produkt": "Äpfel" },
+        { "menge": "100 ml", "text": "Apfelsaft", "produkt": "Apfelsaft" },
+        { "menge": "1 Prise", "text": "Zimt" }
+      ],
+      "schritte": [
+        "Für das Apfelmus die Äpfel schälen, entkernen und würfeln. Mit Apfelsaft und Zimt zugedeckt ca. 15 Minuten weich dünsten und zerdrücken.",
+        "Erdäpfel schälen und grob reiben. In einem Geschirrtuch fest ausdrücken.",
+        "Zwiebel fein reiben oder hacken. Mit Erdäpfeln, Eiern, Mehl, Salz und Pfeffer vermischen.",
+        "Reichlich Rapsöl in einer Pfanne erhitzen. Kleine Häufchen hineinsetzen, flach drücken und auf jeder Seite 3–4 Minuten goldbraun braten.",
+        "Auf Küchenpapier abtropfen lassen und heiß mit dem Apfelmus servieren."
+      ],
+      "tipp": "Je besser die Erdäpfel ausgedrückt sind, desto knuspriger werden die Puffer."
+    },
+    {
+      "titel": "Erdäpfelgulasch",
+      "kurz": "Würzig, wärmend und aus einem Topf – aufgewärmt schmeckt es noch besser.",
+      "dauer": "50 Min.",
+      "portionen": "4 Portionen",
+      "monate": [10,11,12,1,2,3],
+      "zutaten": [
+        { "menge": "1 kg", "text": "Erdäpfel", "produkt": "Erdäpfel" },
+        { "menge": "3", "text": "Zwiebeln", "produkt": "Zwiebel gelb" },
+        { "menge": "2 Zehen", "text": "Knoblauch", "produkt": "Knoblauch" },
+        { "menge": "3 EL", "text": "Rapsöl", "produkt": "Rapsöl" },
+        { "menge": "2 EL", "text": "Paprikapulver edelsüß" },
+        { "menge": "1 EL", "text": "Paradeisermark" },
+        { "menge": "1 EL", "text": "Essig" },
+        { "menge": "750 ml", "text": "Gemüsesuppe" },
+        { "menge": "1 TL", "text": "Majoran" },
+        { "menge": "½ TL", "text": "gemahlener Kümmel" },
+        { "menge": "", "text": "Salz, Pfeffer" },
+        { "menge": "2 Paar", "text": "Frankfurter oder Debreziner (nach Belieben)" }
+      ],
+      "schritte": [
+        "Zwiebeln und Knoblauch fein hacken. Erdäpfel schälen und in grobe Würfel schneiden.",
+        "Zwiebeln im Rapsöl langsam goldbraun rösten. Knoblauch kurz mitrösten.",
+        "Topf vom Herd nehmen, Paprikapulver und Paradeisermark einrühren und sofort mit Essig und Suppe aufgießen (Paprika wird sonst bitter).",
+        "Erdäpfel, Majoran und Kümmel dazugeben, salzen und zugedeckt ca. 25 Minuten weich köcheln.",
+        "Ein paar Erdäpfel zerdrücken, damit der Saft sämig wird. Nach Belieben Würstel in Scheiben darin erwärmen, abschmecken."
+      ],
+      "tipp": "Dazu passen Essiggurkerl und frisches Brot."
+    },
+    {
+      "titel": "Zwiebelsuppe mit Käsebrot",
+      "kurz": "Süße, langsam gebratene Zwiebeln in kräftiger Suppe, überbacken mit Bergkäse.",
+      "dauer": "60 Min.",
+      "portionen": "4 Portionen",
+      "monate": [10,11,12,1,2,3],
+      "zutaten": [
+        { "menge": "700 g", "text": "Zwiebeln", "produkt": "Zwiebel gelb" },
+        { "menge": "1 Zehe", "text": "Knoblauch", "produkt": "Knoblauch" },
+        { "menge": "2 EL", "text": "Butter" },
+        { "menge": "1 EL", "text": "Rapsöl", "produkt": "Rapsöl" },
+        { "menge": "1 EL", "text": "glattes Mehl" },
+        { "menge": "150 ml", "text": "Apfelsaft (oder trockener Weißwein)", "produkt": "Apfelsaft" },
+        { "menge": "1 Liter", "text": "kräftige Rind- oder Gemüsesuppe" },
+        { "menge": "", "text": "Thymian, Salz, Pfeffer" },
+        { "menge": "4 Scheiben", "text": "Brot" },
+        { "menge": "100 g", "text": "geriebener Bergkäse" }
+      ],
+      "schritte": [
+        "Zwiebeln schälen und in feine Ringe schneiden, Knoblauch hacken.",
+        "Butter und Rapsöl erhitzen und die Zwiebeln bei mittlerer Hitze ca. 25 Minuten goldbraun braten. Dabei öfter umrühren.",
+        "Knoblauch und Mehl einrühren, kurz mitrösten und mit Apfelsaft ablöschen.",
+        "Suppe und Thymian dazugeben, 15 Minuten köcheln lassen und abschmecken.",
+        "Brot mit Käse bestreuen und im Rohr bei 220 °C ca. 5 Minuten überbacken. Auf die Suppe legen und servieren."
+      ],
+      "tipp": "Nehmen Sie sich für die Zwiebeln Zeit – das langsame Braten macht sie süß."
+    },
+    {
+      "titel": "Erdäpfel-Kürbis-Gratin",
+      "kurz": "Cremig überbacken – als Hauptspeise oder zum Festtagsbraten.",
+      "dauer": "80 Min.",
+      "portionen": "4 Portionen",
+      "monate": [10,11,12,1,2],
+      "zutaten": [
+        { "menge": "800 g", "text": "Erdäpfel", "produkt": "Erdäpfel" },
+        { "menge": "400 g", "text": "Speisekürbis (geputzt gewogen)", "produkt": "Speisekürbis" },
+        { "menge": "1 Zehe", "text": "Knoblauch", "produkt": "Knoblauch" },
+        { "menge": "250 ml", "text": "Vollmilch", "produkt": "Vollmilch" },
+        { "menge": "200 ml", "text": "Schlagobers" },
+        { "menge": "", "text": "Salz, Pfeffer, Muskatnuss" },
+        { "menge": "100 g", "text": "geriebener Bergkäse" },
+        { "menge": "1 EL", "text": "Butter für die Form" }
+      ],
+      "schritte": [
+        "Backrohr auf 180 °C Ober-/Unterhitze vorheizen. Eine Auflaufform mit Knoblauch ausreiben und mit Butter ausstreichen.",
+        "Erdäpfel und Kürbis schälen und in 2–3 mm dünne Scheiben schneiden. Abwechselnd in die Form schichten.",
+        "Milch und Schlagobers erwärmen, mit Salz, Pfeffer und Muskatnuss kräftig würzen und darübergießen.",
+        "45 Minuten backen, mit Käse bestreuen und weitere 15 Minuten goldbraun überbacken.",
+        "Vor dem Servieren 10 Minuten rasten lassen."
+      ],
+      "tipp": "Mit einem Messer einstechen: Geht es leicht hinein, ist das Gratin fertig."
+    },
+    {
+      "titel": "Chinakohl-Erdäpfel-Eintopf",
+      "kurz": "Leicht und trotzdem wärmend – nach den Feiertagen genau richtig.",
+      "dauer": "35 Min.",
+      "portionen": "4 Portionen",
+      "monate": [10,11,12,1,2],
+      "zutaten": [
+        { "menge": "1 kleiner", "text": "Chinakohl", "produkt": "Chinakohl grün" },
+        { "menge": "500 g", "text": "Erdäpfel", "produkt": "Erdäpfel" },
+        { "menge": "1", "text": "Zwiebel", "produkt": "Zwiebel gelb" },
+        { "menge": "2 Zehen", "text": "Knoblauch", "produkt": "Knoblauch" },
+        { "menge": "2 EL", "text": "Rapsöl", "produkt": "Rapsöl" },
+        { "menge": "1 Liter", "text": "Gemüsesuppe" },
+        { "menge": "1 TL", "text": "Kümmel" },
+        { "menge": "", "text": "Salz, Pfeffer" },
+        { "menge": "4 EL", "text": "Naturjoghurt", "produkt": "Naturjoghurt" }
+      ],
+      "schritte": [
+        "Erdäpfel schälen und würfeln. Zwiebel und Knoblauch hacken. Chinakohl waschen und in Streifen schneiden, die dicken Strunkteile extra legen.",
+        "Zwiebel und Knoblauch im Rapsöl glasig anschwitzen. Erdäpfel und Strunkteile kurz mitrösten.",
+        "Mit Suppe aufgießen, Kümmel dazugeben und 15 Minuten köcheln lassen.",
+        "Die zarten Chinakohlblätter dazugeben und 5 Minuten mitkochen. Mit Salz und Pfeffer abschmecken.",
+        "In Teller füllen und mit einem Löffel Joghurt servieren."
+      ],
+      "tipp": "Wer es deftiger mag, röstet am Anfang etwas Speck mit."
+    },
+    {
+      "titel": "Topfenknödel mit Apfelkompott",
+      "kurz": "Flaumige Knödel in Butterbröseln – die süße Hauptspeise für kalte Tage.",
+      "dauer": "60 Min.",
+      "portionen": "ca. 8 kleine Knödel",
+      "monate": [10,11,12,1,2,3],
+      "zutaten": [
+        { "menge": "250 g", "text": "Topfen", "produkt": "Topfen" },
+        { "menge": "1", "text": "Freilandei", "produkt": "Freilandeier" },
+        { "menge": "30 g", "text": "weiche Butter" },
+        { "menge": "80 g", "text": "Weizengrieß" },
+        { "menge": "1 EL", "text": "Zucker" },
+        { "menge": "1 Prise", "text": "Salz" },
+        { "menge": "3", "text": "Äpfel", "produkt": "Äpfel" },
+        { "menge": "150 ml", "text": "Apfelsaft", "produkt": "Apfelsaft" },
+        { "menge": "1", "text": "Zimtstange" },
+        { "menge": "50 g", "text": "Butter für die Brösel" },
+        { "menge": "80 g", "text": "Semmelbrösel" }
+      ],
+      "schritte": [
+        "Topfen, Ei, weiche Butter, Grieß, Zucker und Salz verrühren. 30 Minuten im Kühlschrank rasten lassen.",
+        "Inzwischen Äpfel schälen und in Spalten schneiden. Mit Apfelsaft und Zimtstange ca. 8 Minuten bissfest dünsten.",
+        "Mit nassen Händen kleine Knödel formen und in leicht wallendem Salzwasser 10–12 Minuten ziehen lassen (nicht sprudelnd kochen).",
+        "Butter schmelzen und die Brösel darin goldbraun rösten.",
+        "Knödel herausheben, in den Bröseln wälzen und mit dem Kompott servieren."
+      ],
+      "tipp": "Zuerst einen Probeknödel kochen. Zerfällt er, noch 1–2 EL Grieß in den Teig geben."
+    },
+    {
+      "titel": "Bratäpfel mit Honig und Müsli",
+      "kurz": "Der Duft von Weihnachten – mit knuspriger Müslifülle und nur wenigen Zutaten.",
+      "dauer": "40 Min.",
+      "portionen": "4 Portionen",
+      "monate": [11,12,1,2],
+      "zutaten": [
+        { "menge": "4", "text": "Äpfel", "produkt": "Äpfel" },
+        { "menge": "6 EL", "text": "Müsli", "produkt": "Müsli" },
+        { "menge": "2 EL", "text": "Honig", "produkt": "Honig" },
+        { "menge": "40 g", "text": "weiche Butter" },
+        { "menge": "½ TL", "text": "Zimt" },
+        { "menge": "100 ml", "text": "Apfelsaft", "produkt": "Apfelsaft" },
+        { "menge": "150 g", "text": "Naturjoghurt zum Servieren", "produkt": "Naturjoghurt" }
+      ],
+      "schritte": [
+        "Backrohr auf 180 °C Ober-/Unterhitze vorheizen.",
+        "Äpfel waschen und das Kerngehäuse großzügig ausstechen.",
+        "Müsli, Honig, Butter und Zimt verkneten und in die Äpfel füllen.",
+        "Äpfel in eine Auflaufform setzen, den Apfelsaft dazugießen und 25–30 Minuten backen, bis sie weich sind.",
+        "Mit dem Saft aus der Form übergießen und mit Joghurt servieren."
+      ],
+      "tipp": "Wird die Fülle zu dunkel, die Äpfel mit Backpapier abdecken."
+    },
+    {
+      "titel": "Heißer Apfelpunsch ohne Alkohol",
+      "kurz": "In 15 Minuten fertig und für die ganze Familie – perfekt nach dem Spaziergang.",
+      "dauer": "15 Min.",
+      "portionen": "4 Häferl",
+      "monate": [11,12,1,2],
+      "zutaten": [
+        { "menge": "1 Liter", "text": "Apfelsaft", "produkt": "Apfelsaft" },
+        { "menge": "1", "text": "Orange" },
+        { "menge": "1", "text": "Zimtstange" },
+        { "menge": "3", "text": "Gewürznelken" },
+        { "menge": "1 EL", "text": "Honig", "produkt": "Honig" },
+        { "menge": "1", "text": "Apfel", "produkt": "Äpfel" }
+      ],
+      "schritte": [
+        "Orange auspressen. Apfel entkernen und in kleine Würfel schneiden.",
+        "Apfelsaft mit Orangensaft, Zimtstange und Nelken erhitzen, aber nicht kochen.",
+        "Zugedeckt 10 Minuten ziehen lassen, dann die Gewürze herausnehmen.",
+        "Mit Honig süßen, Apfelwürfel in die Häferl geben und mit dem heißen Punsch aufgießen."
+      ],
+      "tipp": "Mit Traubensaft statt der Hälfte vom Apfelsaft wird der Punsch noch fruchtiger."
+    },
+    {
       "titel": "Kürbiscremesuppe mit Kürbiskernöl",
       "kurz": "Cremig, wärmend und in 40 Minuten fertig – der Klassiker für den Herbst.",
       "dauer": "40 Min.",
       "portionen": "4 Portionen",
+      "monate": [9,10,11,12,1,2],
       "zutaten": [
         { "menge": "1 kleiner", "text": "Speisekürbis (ca. 1 kg, z. B. Hokkaido)", "produkt": "Speisekürbis" },
         { "menge": "2", "text": "Erdäpfel", "produkt": "Erdäpfel" },
@@ -56,6 +264,7 @@
       "kurz": "Knackig und frisch, mit einem Joghurt-Honig-Dressing. In 15 Minuten fertig.",
       "dauer": "15 Min.",
       "portionen": "4 Portionen",
+      "monate": [10,11,12,1,2],
       "zutaten": [
         { "menge": "½", "text": "Chinakohl", "produkt": "Chinakohl grün" },
         { "menge": "1", "text": "Apfel", "produkt": "Äpfel" },
@@ -78,6 +287,7 @@
       "kurz": "Schnelle Beilage aus der Pfanne – außen leicht gebraten, innen knackig.",
       "dauer": "15 Min.",
       "portionen": "2 Portionen als Beilage",
+      "monate": [9,10],
       "zutaten": [
         { "menge": "2", "text": "Pak Choi", "produkt": "Pak Choi" },
         { "menge": "2 Zehen", "text": "Knoblauch", "produkt": "Knoblauch" },

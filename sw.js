@@ -2,7 +2,7 @@
 // Strategie: zuerst aus dem Internet laden (max. 3 Sekunden warten),
 // sonst die gespeicherte Kopie verwenden. Jede erfolgreiche Antwort wird gespeichert.
 
-const CACHE = "einkaufshelfer-v33";
+const CACHE = "einkaufshelfer-v34";
 const DATEIEN = [
   "./",
   "index.html",
@@ -35,6 +35,11 @@ const DATEIEN = [
   "bilder/jahreszeiten/kuerbis-rand.svg",
   "bilder/jahreszeiten/advent-ecke.svg",
   "bilder/jahreszeiten/advent-rand.svg",
+  "bilder/jahreszeiten/advent-girlande.svg",
+  "bilder/jahreszeiten/advent-licht1.svg",
+  "bilder/jahreszeiten/advent-licht2.svg",
+  "bilder/jahreszeiten/advent-masche.svg",
+  "bilder/jahreszeiten/advent-schnee.svg",
   "fonts/SourceSans3-Variable.woff2",
   "fonts/ZillaSlab-SemiBold.woff2",
   "fonts/ZillaSlab-Bold.woff2",

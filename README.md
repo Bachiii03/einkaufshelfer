@@ -92,8 +92,13 @@ Die Texte der Startseiten-Bereiche stehen in zwei Dateien – genauso änderbar 
   Absätze in `text`, optional `zitat` und `quelle`) und `ueber_uns`.
   Mit `"neuigkeiten_sichtbar": false` zeigt „Neuigkeiten & Presse“ nur „Kommt bald“ –
   die Geschichten bleiben gespeichert. `true` = Geschichten anzeigen.
-- Das Abzeichen „Rezept der Woche“ bekommt das Rezept, dessen Titel genau so in
-  `inhalte.json` bei `rezept_der_woche` steht.
+- `"monate": [11,12,1,2]` bei einem Rezept (1 = Jänner): In diesen Monaten steht es ganz oben
+  unter „Passt jetzt im …“. Ohne `monate` steht es unter „Weitere Rezepte“.
+- Bei Zutaten aus dem Hofladen steht ein Knopf wie „+ 2 kg · 3,00 €“, der das Produkt direkt in den
+  Warenkorb legt (Preise kommen aus `products.json`). Ist es ausverkauft, steht dort „derzeit aus“.
+- **Rezept der Woche** (`inhalte.json` → `rezept_der_woche`): `"automatisch"` = jeden Montag ein
+  anderes Rezept, das zum Monat passt und dessen Hofladen-Zutaten alle verfügbar sind. Oder einen
+  Titel genau wie in `rezepte.json` eintragen, dann bleibt es bei diesem.
 
 Die automatische Prüfung kontrolliert auch diese beiden Dateien.
 
@@ -214,7 +219,7 @@ Erzählen Sie es weiter – mit einer Bewertung auf Google.“
 - **Handy:** Knopf „Auf Google bewerten“.
 - Bei „Schlecht“ steht „Was können wir besser machen?“ mit einem Knopf zu „Wünsche & Feedback“
   (bei `"nur_bei_gut": false` zusätzlich darunter die Google-Einladung).
-- Solange die Einladung zu sehen ist, bleibt die Danke-Seite 45 statt 20 Sekunden offen.
+- Die Danke-Seite bleibt 60 Sekunden offen; jeder Tipp darauf startet die Zeit neu.
 
 Einstellung in **`inhalte.json`**:
 
@@ -252,6 +257,10 @@ Warenkorb und Ziffernfeld bleiben genau wie sie sind.
 Zwischen 3. November und dem 1. Advent gibt es kein Thema. Überschneiden sich zwei, gewinnt das
 besondere (Ostern vor Frühling, Kürbis vor Herbst, Advent vor Winter).
 
+**Advent:** Tannengirlande mit Lichtern, Schneehauben, rote Masche und eine Winterlandschaft. Beim Gruß
+brennen so viele Kerzen, wie schon Adventsonntage waren, und bis 23.12. steht dort „Noch … Mal schlafen
+bis Weihnachten“. Ab Silvester erscheint ein Glücksklee. Der Bildschirmschoner hat dafür eine eigene Folie.
+
 **Schneefall (Winter und Advent):** Auf der Startseite und im Bildschirmschoner fällt tagsüber ganz
 langsam ein wenig Schnee – auf der Startseite **hinter** Kacheln, Leiste und Knöpfen, also nur auf
 dem Packpapier dazwischen. Nie im Rechner, Warenkorb, Ziffernfeld, auf der Danke-Seite, in der
@@ -270,8 +279,8 @@ Einstellungen unter `"jahreszeiten"`:
 
 Einstellungen in **`inhalte.json`** unter `"jahreszeiten"`:
 
-- `"aktiv": false` schaltet die ganze Dekoration aus (**derzeit ausgeschaltet** – zum Einschalten
-  `true`); bei einem einzelnen Thema `"aktiv": false` nur dieses.
+- `"aktiv": false` schaltet die ganze Dekoration aus; bei einem einzelnen Thema `"aktiv": false`
+  nur dieses. **Derzeit ist nur `advent` eingeschaltet.**
 - `"von"` / `"bis"` als **Monat-Tag**: `"03-01"` = 1. März. Ein Zeitraum darf über Neujahr gehen.
 - `"automatisch": true` (nur bei `ostern` und `advent`): Beginn wird jedes Jahr berechnet.
   Beim Advent bestimmt `"bis"` das Ende (Standard `"01-06"`).
@@ -301,6 +310,21 @@ Alle Texte stehen in **`geschichten.json`** unter `"so_gehts"` (Englisch: `"so_g
   die Zeile nicht angezeigt.
 
 Die automatische Prüfung kontrolliert auch diesen Block (Titel, Schritte, Icons).
+
+## „Woher kommen Sie?“ (Postleitzahl)
+
+Freiwillige Frage auf der Danke-Seite, nur am Laden-Tablet. Ein Tipp auf einen Ort genügt, bei
+„Andere PLZ“ tippt man 4 Ziffern. Die Zahlen stehen im Wochenbericht. Einstellung in **`inhalte.json`**:
+
+```json
+"herkunft": { "aktiv": false, "orte": ["2000 Stockerau", "2100 Korneuburg"] }
+```
+
+- `aktiv`: `true` = Frage anzeigen (**derzeit ausgeschaltet**). Der passende Absatz im Datenschutz
+  erscheint dann automatisch.
+- `orte`: die Schnell-Knöpfe, immer „PLZ Leerzeichen Ort“. Am besten 4 bis 5.
+- Gezählt wird nur „PLZ → Anzahl“, ohne Namen, Uhrzeit oder Einkauf.
+- **Ausprobieren:** `…/einkaufshelfer/?plztest` zeigt die Frage, ohne mitzuzählen.
 
 ## Meldungen und Wochenbericht per E-Mail
 

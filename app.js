@@ -6,7 +6,11 @@ const MAX_BETRAG_CENT = 10000;          // "Anderer Preis": höchstens 100,00 �
 const INAKTIV_MS = 2 * 60 * 1000;       // nach 2 Minuten ohne Eingabe zurücksetzen
 const WARNUNG_MS = 15 * 1000;           // 15 Sekunden vorher warnen
 const START_TAB = "beliebt";            // Reiter beim Start und nach jedem Zurücksetzen
-const DANKE_SEKUNDEN = 20;              // "Danke"-Seite: danach automatisch neuer Einkauf
+const DANKE_SEKUNDEN = 60;              // "Danke"-Seite: danach automatisch neuer Einkauf (Zeit zum Geldzählen)
+// Eigenes Handy der Kunden: viel länger warten – sonst wäre der Einkauf weg, sobald man das Handy
+// 2 Minuten einsteckt. Tablets (auch ohne "?laden") bleiben bei INAKTIV_MS.
+const INAKTIV_HANDY_MS = 2 * 60 * 60 * 1000;
+const IST_HANDY = Math.min(screen.width, screen.height) < 600;
 const FEEDBACK_AKTIV = true;            // Bewertung (Smileys) auf der "Danke"-Seite anzeigen (Laden-Tablet: Wochenbericht per E-Mail)
 
 // "Etwas gefehlt? Hier melden" schickt eine E-Mail an den Hof (über den Dienst Web3Forms).
@@ -102,6 +106,21 @@ const ENGLISCH = {
   "Produkte": "Products",
   "Die Preisliste konnte nicht geladen werden. Bitte die Seite neu laden.": "The price list could not be loaded. Please reload the page.",
   "Warenkorb": "Basket",
+  "Woher kommen Sie? (freiwillig)": "Where are you from? (optional)",
+  "Danke! Das hilft uns sehr.": "Thank you! That helps us a lot.",
+  "Andere PLZ": "Other postcode",
+  "Ihre Postleitzahl": "Your postcode",
+  "Nicht aus Österreich": "Not from Austria",
+  "Diese Postleitzahl gibt es in Österreich nicht.": "This postcode does not exist in Austria.",
+  "Passt jetzt im {monat}": "Right for {monat}",
+  "Weitere Rezepte": "More recipes",
+  "{name}, {einheit}, {preis} – in den Warenkorb, schon {anzahl} im Korb": "{name}, {einheit}, {preis} – add to basket, {anzahl} already in it",
+  "derzeit aus": "sold out",
+  "Zutaten gleich in den Warenkorb legen:": "Add ingredients to your basket:",
+  "Noch {n} Mal schlafen bis Weihnachten": "{n} more sleeps until Christmas",
+  "Nur noch einmal schlafen bis Weihnachten": "Just one more sleep until Christmas",
+  "Wir wünschen Ihnen schöne Feiertage!": "We wish you happy holidays!",
+  "Wir wünschen alles Gute im neuen Jahr!": "We wish you all the best for the new year!",
   "Ihr Einkauf": "Your basket",
   "Noch nichts ausgewählt.": "Nothing selected yet.",
   "↓ weitere Artikel": "↓ more items",
@@ -377,6 +396,8 @@ async function ladeProdukte() {
       .filter((p) => p.variabel || p.groessen.length > 0);
     el.ladefehler.hidden = true;
     zeichneKacheln();
+    bestimmeRezeptDerWoche();
+    zeichneSaisonLeiste();   // ausverkaufte Produkte dort nicht anpreisen
   } catch (fehler) {
     console.error("Preisliste konnte nicht geladen werden:", fehler);
     if (produkte.length === 0) {
@@ -436,6 +457,17 @@ function zeichneKacheln() {
     const anzahl = neu("span", "anzahl");
     anzahl.hidden = true;
     kachel.append(anzahl);
+
+    // Viele tippen auf das Bild statt auf den Preis: Gibt es nur einen Knopf, zählt das genauso.
+    // Bei mehreren Größen winken die Knöpfe kurz.
+    kachel.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      const knoepfe = groessen.querySelectorAll("button");
+      if (knoepfe.length === 1) return knoepfe[0].click();
+      kachel.classList.remove("bitte-waehlen");
+      void kachel.offsetWidth;
+      kachel.classList.add("bitte-waehlen");
+    });
 
     el.kacheln.append(kachel);
   });
@@ -678,7 +710,16 @@ function zeichneWarenkorb() {
   if (zuletztGeaendert) {
     const neueZeile = [...el.liste.children].find((li) => li.dataset.schluessel === zuletztGeaendert);
     zuletztGeaendert = null;
-    if (neueZeile && neueZeile.scrollIntoView) neueZeile.scrollIntoView({ block: "nearest" });
+    if (neueZeile) {
+      neueZeile.classList.add("neu-dazu");
+      // Nur INNERHALB der Liste scrollen: Am Handy scrollt die Liste nicht selbst, dort würde sonst
+      // bei jedem Tipp die ganze Seite von den Produkten wegspringen.
+      const l = el.liste, zl = neueZeile.getBoundingClientRect(), li = l.getBoundingClientRect();
+      if (l.scrollHeight > l.clientHeight) {
+        if (zl.bottom > li.bottom) l.scrollTop += zl.bottom - li.bottom;
+        else if (zl.top < li.top) l.scrollTop -= li.top - zl.top;
+      }
+    }
   }
   zeigeMehrHinweis();
 
@@ -720,7 +761,13 @@ function zeichneWarenkorb() {
   } else {
     el.summentext.textContent = t("Tippen Sie auf einen Preis, um zu beginnen");
   }
+  $("summe-korb").hidden = warenkorb.length === 0;
 }
+
+// Handy: "Warenkorb" in der Leiste unten springt zum Warenkorb (dort sind −/+ und "Fertig – zur Kassa")
+$("summe-korb").addEventListener("click", () => {
+  document.querySelector(".warenkorb").scrollIntoView({ block: "start", behavior: "smooth" });
+});
 
 function rundKnopf(text, label, aktion) {
   const b = neu("button", "btn-rund", text);
@@ -873,6 +920,11 @@ function zeigeDanke() {
   bewertungZuruecksetzen();
   meldenZuruecksetzen();
   zeichneWechsel(zahl.cent);
+  zeichneHerkunft();
+  const festlich = aktuellesThema === "advent";
+  $("danke-gruss").hidden = !festlich;
+  if (festlich) $("danke-gruss").textContent = t(istNeujahr(heute())
+    ? "Wir wünschen alles Gute im neuen Jahr!" : "Wir wünschen Ihnen schöne Feiertage!");
 
   el.danke.hidden = false;
   el.danke.scrollTop = 0;
@@ -906,8 +958,8 @@ function zeichneWechsel(summe) {
   );
 }
 
-// Countdown bis zum automatischen Neustart (startet immer wieder bei 20 Sekunden)
-let dankeSekunden = DANKE_SEKUNDEN;   // 20 s, solange der Google-Kasten zu sehen ist 45 s
+// Countdown bis zum automatischen Neustart (startet bei jedem Tipp auf der Seite wieder von vorne)
+let dankeSekunden = DANKE_SEKUNDEN;
 function starteDankeCountdown() {
   dankeEnde = Date.now() + dankeSekunden * 1000;
   clearInterval(dankeTimer);
@@ -930,6 +982,8 @@ function schliesseDanke() {
   el.danke.hidden = true;
 }
 
+// Wer noch tippt, ist noch da → Countdown beginnt wieder von vorne
+el.danke.addEventListener("pointerdown", () => { if (dankeTimer) starteDankeCountdown(); });
 el.fertig.addEventListener("click", zeigeDanke);
 el.dankeNeu.addEventListener("click", zuruecksetzen);
 el.dankeZurueck.addEventListener("click", () => {
@@ -955,7 +1009,6 @@ function bewertungZuruecksetzen() {
 // Nach JEDEM Smiley dieselbe ruhige Einladung – keine Belohnung, kein Druck, kein "5 Sterne".
 // Laden-Tablet: QR-Code zum Scannen (bilder/google-bewertung-qr.svg, entsteht beim Veröffentlichen).
 // Handy: Knopf, der den Link öffnet. Bei "Schlecht" zusätzlich zuerst "Was können wir besser machen?".
-const DANKE_SEKUNDEN_GOOGLE = 45;    // Zeit zum Scannen
 let googleEinst = null;
 
 function googleUrl() {
@@ -981,8 +1034,7 @@ function zeigeNachBewertung(bewertung) {
       bild.onerror = () => { google.hidden = true; aktualisiereNachBewertung(); };   // QR fehlt → Kasten weg
       bild.src = "bilder/google-bewertung-qr.svg";
     }
-    dankeSekunden = DANKE_SEKUNDEN_GOOGLE;
-    starteDankeCountdown();
+    starteDankeCountdown();          // genug Zeit zum Scannen
   }
   aktualisiereNachBewertung();
   // ganz sichtbar machen (bei "Schlecht" sind es zwei Kästen – sonst läge der QR-Code unter dem Rand)
@@ -1204,6 +1256,99 @@ function zaehleBewertung(bewertung) {
   schreibeBewertungen(b);
 }
 
+// ===== "Woher kommen Sie?" (freiwillig, anonym) =====
+// Einstellung in inhalte.json: "herkunft": { "aktiv": true, "orte": ["2000 Stockerau", …] }.
+// Nur am Laden-Tablet: zählt pro Postleitzahl mit, die Zahlen stehen im Wochenbericht.
+// Gespeichert wird nur "PLZ → Anzahl", nie Zeitpunkt, Einkauf oder Name. Testen: ?plztest (zählt nicht mit).
+const HERKUNFT = "einkaufshelfer-herkunft";
+const PLZ_TEST = new URLSearchParams(location.search).has("plztest");
+const plzDialog = $("plz-dialog");
+let herkunftEinst = null;   // aus inhalte.json
+let plzEingabe = "";
+
+const herkunftAktiv = () => PLZ_TEST || (!!herkunftEinst && herkunftEinst.aktiv === true);
+const herkunftOrte = () => (herkunftEinst && Array.isArray(herkunftEinst.orte) ? herkunftEinst.orte : [])
+  .filter((o) => typeof o === "string" && /^\d{4} \S/.test(o));
+
+function leseHerkunft() {
+  try {
+    const h = JSON.parse(localStorage.getItem(HERKUNFT) || "{}");
+    return h && typeof h === "object" && !Array.isArray(h) ? h : {};
+  } catch { return {}; }
+}
+function schreibeHerkunft(h) {
+  try { localStorage.setItem(HERKUNFT, JSON.stringify(h)); } catch { /* egal */ }
+}
+
+function zeichneHerkunft() {
+  const zeigen = herkunftAktiv() && (IST_LADEN || PLZ_TEST);
+  $("herkunft").hidden = !zeigen;
+  el.danke.classList.toggle("mit-herkunft", zeigen);
+  if (!zeigen) return;
+  $("herkunft-titel").textContent = t("Woher kommen Sie? (freiwillig)");
+  const knopf = (text, aktion) => {
+    const b = neu("button", "herkunft-ort", text);
+    b.type = "button";
+    b.addEventListener("click", aktion);
+    return b;
+  };
+  $("herkunft-orte").replaceChildren(
+    ...herkunftOrte().map((o) => knopf(o.slice(5), () => zaehleHerkunft(o.slice(0, 4)))),
+    knopf(t("Andere PLZ"), oeffnePlz)
+  );
+}
+
+function zaehleHerkunft(plz) {
+  if (IST_LADEN && !PLZ_TEST) {
+    const h = leseHerkunft();
+    h[plz] = (h[plz] || 0) + 1;
+    schreibeHerkunft(h);
+  }
+  plzDialog.hidden = true;
+  $("herkunft-titel").textContent = t("Danke! Das hilft uns sehr.");
+  $("herkunft-orte").replaceChildren();   // eine Antwort pro Einkauf
+  starteDankeCountdown();
+}
+
+function oeffnePlz() {
+  clearInterval(dankeTimer);   // Danke-Seite schließt sich nicht, solange man tippt
+  dankeTimer = null;
+  plzEingabe = "";
+  zeichnePlz();
+  plzDialog.hidden = false;
+}
+function zeichnePlz(fehler = "") {
+  $("plz-anzeige").textContent = plzEingabe.padEnd(4, "_").split("").join(" ");
+  $("plz-fehler").textContent = fehler;
+}
+function plzTaste(z) {
+  if (z === "zurueck") plzEingabe = plzEingabe.slice(0, -1);
+  else if (plzEingabe.length < 4) plzEingabe += z;
+  zeichnePlz();
+  if (plzEingabe.length < 4) return;
+  if (/^[1-9]/.test(plzEingabe)) return zaehleHerkunft(plzEingabe);   // 4 Ziffern → fertig, kein "OK" nötig
+  plzEingabe = "";
+  zeichnePlz(t("Diese Postleitzahl gibt es in Österreich nicht."));
+}
+["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "zurueck"].forEach((z) => {
+  const b = neu(z ? "button" : "span", "", z === "zurueck" ? "⌫" : z);
+  if (z) {
+    b.type = "button";
+    if (z === "zurueck") b.setAttribute("aria-label", "Letzte Ziffer löschen");
+    b.addEventListener("click", () => plzTaste(z));
+  }
+  $("plz-ziffern").append(b);
+});
+$("plz-abbrechen").addEventListener("click", () => { plzDialog.hidden = true; starteDankeCountdown(); });
+$("plz-ausland").addEventListener("click", () => zaehleHerkunft("Ausland"));
+
+// Text für den Wochenbericht, häufigste zuerst: "2000 Stockerau: 7"
+function herkunftText(h) {
+  const namen = Object.fromEntries(herkunftOrte().map((o) => [o.slice(0, 4), o]));
+  const zeilen = Object.entries(h).sort((a, b) => b[1] - a[1]).map(([plz, n]) => `${namen[plz] || plz}: ${n}`);
+  return "Woher unsere Kunden kommen (freiwillige Angabe):\n" + (zeilen.length ? zeilen.join("\n") : "keine Angaben in dieser Woche");
+}
+
 let berichtLaeuft = false;
 async function wochenbericht() {
   if (!IST_LADEN || !MELDEN_AKTIV || berichtLaeuft) return;
@@ -1216,13 +1361,18 @@ async function wochenbericht() {
     const bis = new Date();
     const datum = (d) => d.toLocaleDateString("de-AT", { timeZone: "Europe/Vienna", day: "numeric", month: "numeric", year: "numeric" });
     const summe = b.gut + b.okay + b.schlecht;
+    const herkunft = leseHerkunft();
     const nachricht = [
       `Bewertungen am Hofladen-Tablet vom ${datum(seit)} bis ${datum(bis)}:`,
       `😊 Gut: ${b.gut}\n😐 Okay: ${b.okay}\n☹️ Schlecht: ${b.schlecht}`,
       summe ? `Insgesamt ${summe} Bewertungen, davon ${Math.round((b.gut / summe) * 100)} % „Gut“.` : "In dieser Woche gab es keine Bewertungen.",
+      herkunftAktiv() || Object.keys(herkunft).length ? herkunftText(herkunft) : "",
       "Dieser Bericht kommt jede Woche automatisch vom Einkaufshelfer.",
-    ].join("\n\n");
+    ].filter(Boolean).join("\n\n");
     if (await sendeEmail(`Hofladen: Wochenbericht – ${summe} Bewertungen`, nachricht)) {
+      const rest = leseHerkunft();
+      Object.entries(herkunft).forEach(([plz, n]) => { rest[plz] = (rest[plz] || 0) - n; if (rest[plz] <= 0) delete rest[plz]; });
+      schreibeHerkunft(rest);
       // Neue Woche beginnt jetzt. Was während des Sendens dazukam, bleibt erhalten.
       const jetzt = leseBewertungen();
       schreibeBewertungen({
@@ -1279,6 +1429,7 @@ function zuruecksetzen() {
   schliesseTastatur();
   schliesseLeergut();
   schliesseMelden();
+  plzDialog.hidden = true;
   schliesseDanke();
   el.warnung.hidden = true;
   neuKnopfNormal();
@@ -1352,6 +1503,7 @@ async function ladeSeiten() {
     const antwort = await fetch("rezepte.json", { cache: "no-store" });
     if (!antwort.ok) throw new Error("HTTP " + antwort.status);
     rezepte = ((await antwort.json()).rezepte || []).filter((r) => r && r.titel);
+    bestimmeRezeptDerWoche();
   } catch (fehler) {
     console.warn("rezepte.json konnte nicht geladen werden:", fehler);
   }
@@ -1433,8 +1585,17 @@ function zeichneUebersicht() {
   const liste = aktuelleSeite === "rezepte" ? rezepte : geschichten.neuigkeiten;
   if (!liste.length) return leerHinweis();
 
-  const karten = neu("div", "karten");
-  liste.forEach((eintrag) => {
+  let karten = neu("div", "karten");
+  // Rezepte: zuerst, was zum Monat passt, darunter die anderen
+  const passende = aktuelleSeite === "rezepte" ? liste.filter(passtJetzt) : [];
+  const gruppiert = passende.length > 0 && passende.length < liste.length;
+  const geordnet = gruppiert ? passende.concat(liste.filter((r) => !passtJetzt(r))) : liste;
+  if (gruppiert) seiteKoerper.append(neu("h2", "karten-titel", t("Passt jetzt im {monat}", { monat: monatName(heute().getMonth() + 1) })));
+  geordnet.forEach((eintrag, nr) => {
+    if (gruppiert && nr === passende.length) {
+      seiteKoerper.append(karten, neu("h2", "karten-titel", t("Weitere Rezepte")));
+      karten = neu("div", "karten");
+    }
     const karte = neu("button", "karte");
     karte.type = "button";
     if (aktuelleSeite === "rezepte") {
@@ -1482,10 +1643,19 @@ function zeigeRezept(r) {
     if (z.menge) text.append(neu("strong", "", z.menge + " "));
     text.append(document.createTextNode(z.text || ""));
     li.append(text);
-    if (produkte.some((p) => p.name === z.produkt)) li.append(neu("span", "im-laden", t("im Laden")));
+    const produkt = produkte.find((p) => p.name === z.produkt);
+    if (produkt && produkt.variabel) li.append(neu("span", "im-laden", t("im Laden")));   // Preis steht am Produkt
+    else if (produkt) li.append(zutatKnoepfe(produkt));
+    else if (z.produkt && alleProduktNamen.includes(z.produkt)) li.append(neu("span", "im-laden zutat-aus", t("derzeit aus")));
     ul.append(li);
   });
+  if (ul.querySelector(".zutat-dazu")) zutaten.append(neu("p", "zutaten-hinweis", t("Zutaten gleich in den Warenkorb legen:")));
   zutaten.append(ul);
+  const zumEinkauf = neu("button", "btn-haupt rezept-einkauf");
+  zumEinkauf.type = "button";
+  zumEinkauf.addEventListener("click", zeigeRechner);
+  zutaten.append(zumEinkauf);
+  zeichneRezeptEinkauf(zutaten);
 
   const zubereitung = neu("section", "zubereitung");
   zubereitung.append(neu("h3", "", t("Zubereitung")));
@@ -1500,6 +1670,38 @@ function zeigeRezept(r) {
   spalten.append(zutaten, zubereitung);
   artikel.append(spalten);
   seiteKoerper.append(artikel);
+}
+
+// Pro Größe ein Knopf "+ 2 kg · 3,00 €" – nach dem Antippen steht dort, wie viele schon im Korb sind
+function zutatKnoepfe(p) {
+  const box = neu("span", "zutat-knoepfe");
+  p.groessen.forEach((g) => {
+    const b = neu("button", "zutat-dazu");
+    b.type = "button";
+    const beschrifte = () => {
+      const zeile = warenkorb.find((x) => x.schluessel === g.schluessel);
+      const text = `${einheitText(g.einheit)} · ${euro(g.cent)}`;
+      b.textContent = zeile ? `✓ ${zeile.menge} × ${text}` : `+ ${text}`;
+      b.classList.toggle("drin", !!zeile);
+      const werte = { name: pName(p.name), einheit: einheitText(g.einheit), preis: euro(g.cent), anzahl: zeile ? zeile.menge : 0 };
+      b.setAttribute("aria-label", t(zeile ? "{name}, {einheit}, {preis} – in den Warenkorb, schon {anzahl} im Korb" : "{name}, {einheit}, {preis} – in den Warenkorb", werte));
+    };
+    b.addEventListener("click", () => {
+      groesseHinzufuegen(p, g);
+      beschrifte();
+      zeichneRezeptEinkauf(b.closest(".zutaten"));
+    });
+    beschrifte();
+    box.append(b);
+  });
+  return box;
+}
+// "Zum Einkauf (3 Artikel)" unter den Zutaten – nur, wenn etwas im Warenkorb ist
+function zeichneRezeptEinkauf(zutaten) {
+  const knopf = zutaten.querySelector(".rezept-einkauf");
+  const anzahl = warenkorb.filter((z) => !z.leergut).reduce((s, z) => s + z.menge, 0);
+  knopf.hidden = anzahl === 0;
+  knopf.textContent = t("Zum Einkauf ({anzahl} Artikel)", { anzahl });
 }
 
 // --- Eine Geschichte (Neuigkeit oder Presse) ---
@@ -1610,7 +1812,7 @@ function zeigeImpressum() {
   const artikel = neu("article", "artikel artikel-text rechtliches");
   bloecke.forEach((block) => {
     artikel.append(neu("h2", "artikel-titel", block.titel || ""));
-    block.abschnitte.forEach((a) => {
+    block.abschnitte.filter((a) => !a.nur_mit_herkunft || herkunftAktiv()).forEach((a) => {
       if (a.titel) artikel.append(neu("h3", "", a.titel));
       (a.text || []).forEach((t) => artikel.append(neu("p", "", t)));
     });
@@ -1736,8 +1938,9 @@ async function ladeInhalte() {
     const antwort = await fetch("inhalte.json", { cache: "no-store" });
     if (!antwort.ok) throw new Error("HTTP " + antwort.status);
     const inhalte = await antwort.json();
-    rezeptDerWoche = typeof inhalte.rezept_der_woche === "string" ? inhalte.rezept_der_woche : "";
-    setzeTeaser("teaser-rezept", inhalte.rezept_der_woche);
+    rezeptEinst = typeof inhalte.rezept_der_woche === "string" ? inhalte.rezept_der_woche.trim() : "";
+    bestimmeRezeptDerWoche();
+    herkunftEinst = inhalte.herkunft && typeof inhalte.herkunft === "object" ? inhalte.herkunft : null;
     setzeTeaser("teaser-neu", inhalte.neu_im_laden);
     neuImLaden = typeof inhalte.neu_im_laden === "string" ? inhalte.neu_im_laden : "";
     einsatzAuszahlen = inhalte.einsatz_auszahlen === true;
@@ -1754,6 +1957,28 @@ async function ladeInhalte() {
     kinderEinstellen(kinderEinst);
     wendeJahreszeitAn();
   }
+}
+
+// Passt das Rezept zum aktuellen Monat? ("monate" in rezepte.json; ohne Angabe: nicht hervorgehoben)
+const passtJetzt = (r) => Array.isArray(r.monate) && r.monate.includes(heute().getMonth() + 1);
+
+// "rezept_der_woche": ein Titel aus rezepte.json – oder "automatisch": jede Woche (ab Montag) ein anderes
+// Rezept, das zum Monat passt und dessen Hofladen-Zutaten gerade alle verfügbar sind.
+let rezeptEinst = "";
+function bestimmeRezeptDerWoche() {
+  if (rezeptEinst !== "automatisch") {
+    rezeptDerWoche = rezeptEinst;
+  } else {
+    const lieferbar = (r) => (r.zutaten || []).every((z) => !z.produkt || produkte.some((p) => p.name === z.produkt));
+    const passend = rezepte.filter(passtJetzt);
+    const gut = passend.filter(lieferbar);
+    const auswahl = gut.length ? gut : passend.length ? passend : rezepte;
+    const d = heute();
+    const tag = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    const woche = Math.floor((tag + 3) / 7);   // 1.1.1970 war ein Donnerstag → Wochen beginnen am Montag
+    rezeptDerWoche = auswahl.length ? auswahl[woche % auswahl.length].titel : "";
+  }
+  setzeTeaser("teaser-rezept", rezeptDerWoche);
 }
 
 function setzeTeaser(id, text) {
@@ -1775,11 +2000,12 @@ el.weiter.addEventListener("click", () => {
   el.warnung.hidden = true;
 });
 
+const inaktivMs = () => (IST_HANDY && !IST_LADEN ? INAKTIV_HANDY_MS : INAKTIV_MS);
 setInterval(() => {
-  // "Was hat gefehlt?" offen, aber niemand tippt mehr: nach 2 Minuten neu starten
-  if (!melden.dialog.hidden) {
+  // "Was hat gefehlt?" oder Postleitzahl offen, aber niemand tippt mehr: nach 2 Minuten neu starten
+  if (!melden.dialog.hidden || !plzDialog.hidden) {
     el.warnung.hidden = true;
-    if (Date.now() - letzteAktivitaet >= INAKTIV_MS) zuruecksetzen();
+    if (Date.now() - letzteAktivitaet >= inaktivMs()) zuruecksetzen();
     return;
   }
   // Auf der "Danke"-Seite läuft ein eigener Countdown
@@ -1793,13 +2019,13 @@ setInterval(() => {
   // Nichts im Warenkorb: nach 2 Minuten still zurück zur Startseite (falls nicht schon dort)
   if (!gibtEtwas) {
     el.warnung.hidden = true;
-    if (inaktiv >= INAKTIV_MS && (startseite.hidden || aktiverTab !== START_TAB)) zuruecksetzen();
+    if (inaktiv >= inaktivMs() && (startseite.hidden || aktiverTab !== START_TAB)) zuruecksetzen();
     return;
   }
-  if (inaktiv >= INAKTIV_MS) {
+  if (inaktiv >= inaktivMs()) {
     zuruecksetzen();
-  } else if (inaktiv >= INAKTIV_MS - WARNUNG_MS) {
-    el.countdown.textContent = Math.ceil((INAKTIV_MS - inaktiv) / 1000);
+  } else if (inaktiv >= inaktivMs() - WARNUNG_MS) {
+    el.countdown.textContent = Math.ceil((inaktivMs() - inaktiv) / 1000);
     el.warnung.hidden = false;
   } else {
     el.warnung.hidden = true;
@@ -1888,7 +2114,7 @@ function folieWillkommen() {
     neu("h2", "folie-titel", t("Willkommen bei Bachl's Feldgemüse")),
     neu("p", "folie-text", t("Selbstbedienung rund um die Uhr"))
   );
-  if (aktuellerGruss) inhalt.append(neu("p", "folie-gruss", t(aktuellerGruss)));
+  if (aktuellerGruss && aktuellesThema !== "advent") inhalt.append(neu("p", "folie-gruss", t(aktuellerGruss)));   // Advent hat eine eigene Folie
   return inhalt;
 }
 
@@ -1898,7 +2124,7 @@ function folieSaison() {
     ["frisch", "Jetzt frisch", "chip-frisch"],
     ["lager", "Vom Lager", "chip-lager"],
   ].map(([art, titel, klasse]) => {
-    const namen = saison.produkte.filter((p) => saisonArt(p, m) === art).map((p) => p.name);
+    const namen = saison.produkte.filter((p) => saisonArt(p, m) === art && !ausverkauft(p.name)).map((p) => p.name);
     if (!namen.length) return null;
     const gruppe = neu("div", "folie-gruppe");
     const chips = neu("div", "folie-chips");
@@ -2010,7 +2236,7 @@ function folieSoGehts() {
   return inhalt;
 }
 
-const FOLIEN = [folieWillkommen, folieSoGehts, folieSaison, folieRezept, folieNeu, folieProdukte];
+const FOLIEN = [folieWillkommen, folieAdvent, folieSoGehts, folieSaison, folieRezept, folieNeu, folieProdukte];
 
 const zufall = (min, max) => (min + Math.random() * (max - min)).toFixed(1);
 
@@ -2207,6 +2433,53 @@ function grussFuer(thema, datum) {
     herbst: "Erntezeit!", kuerbis: "Kürbiszeit!" }[thema] || "";
 }
 
+const istNeujahr = (d) => mmtt(d) >= 1231 || mmtt(d) < 700;
+
+// Wie viele Kerzen brennen? 1 ab dem 1. Advent … 4 ab dem 4. Advent (bleiben bis 30.12.)
+function brennendeKerzen(datum) {
+  const tage = Math.round((new Date(datum.getFullYear(), datum.getMonth(), datum.getDate()) - ersterAdvent(datum.getFullYear())) / 86400000);
+  return Math.max(0, Math.min(4, Math.floor(tage / 7) + 1));
+}
+// Adventgesteck mit 4 Kerzen (ab Silvester: Glücksklee)
+function adventBild(datum) {
+  const rand = 'stroke="#33261A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+  if (istNeujahr(datum)) {
+    const blatt = '<path d="M0 0C-20 -8 -20 -28 -8 -28C-3 -28 0 -24 0 -21C0 -24 3 -28 8 -28C20 -28 20 -8 0 0Z" fill="#4E8B3A" ' + rand + '/>';
+    return '<svg viewBox="0 0 80 80"><path d="M40 40Q44 62 56 74" fill="none" stroke="#33261A" stroke-width="5" stroke-linecap="round"/>' +
+      [45, 135, 225, 315].map((g) => '<g transform="translate(40 38) rotate(' + g + ')">' + blatt + '</g>').join("") + '</svg>';
+  }
+  const an = brennendeKerzen(datum);
+  let kerzen = "";
+  [22, 50, 78, 106].forEach((x, i) => {
+    const y = 34 - (i % 2) * 4;
+    kerzen += '<rect x="' + (x - 7) + '" y="' + y + '" width="14" height="36" rx="3" fill="#B3261E" ' + rand + '/><path d="M' + x + ' ' + y + 'v-5" ' + rand + '/>';
+    if (i < an) kerzen += '<g class="flamme"><circle cx="' + x + '" cy="' + (y - 13) + '" r="13" fill="#FFD25E" opacity=".45"/><path d="M' + x + ' ' + (y - 24) +
+      'c7 9 7 17 0 19c-7 -2 -7 -10 0 -19Z" fill="#F2A31B" ' + rand + '/></g>';
+  });
+  let gruen = "";
+  for (let x = 6; x <= 122; x += 6) gruen += 'M' + x + ' 72l-7 -9M' + x + ' 72l7 -9M' + x + ' 72l-6 8M' + x + ' 72l6 8';
+  return '<svg viewBox="-4 0 136 84">' + kerzen + '<path d="' + gruen + '" fill="none" stroke="#33261A" stroke-width="5.4" stroke-linecap="round"/><path d="' + gruen +
+    '" fill="none" stroke="#2F6B3A" stroke-width="3" stroke-linecap="round"/><g fill="#CF3A31" ' + rand + '><circle cx="36" cy="72" r="5"/><circle cx="64" cy="74" r="5"/><circle cx="92" cy="72" r="5"/></g></svg>';
+}
+// "Noch 2 Mal schlafen bis Weihnachten" (bis 23. Dezember)
+function countdownText(datum) {
+  if (datum.getMonth() < 10 || mmtt(datum) >= 1224) return "";
+  const n = Math.round((new Date(datum.getFullYear(), 11, 24) - new Date(datum.getFullYear(), datum.getMonth(), datum.getDate())) / 86400000);
+  return n === 1 ? t("Nur noch einmal schlafen bis Weihnachten") : t("Noch {n} Mal schlafen bis Weihnachten", { n });
+}
+// Folie im Bildschirmschoner
+function folieAdvent() {
+  if (aktuellesThema !== "advent") return null;
+  const inhalt = neu("div", "folie-inhalt");
+  const bild = neu("div", "folie-kerzen");
+  bild.innerHTML = adventBild(heute());
+  inhalt.append(bild, neu("h2", "folie-titel", t(aktuellerGruss)));
+  const text = countdownText(heute()) || t(istNeujahr(heute())
+    ? "Wir wünschen alles Gute im neuen Jahr!" : "Wir wünschen Ihnen schöne Feiertage!");
+  inhalt.append(neu("p", "folie-text", text));
+  return inhalt;
+}
+
 function wendeJahreszeitAn() {
   const datum = heute();
   let thema = themaFuer(datum, jahreszeitenEinst);
@@ -2219,6 +2492,12 @@ function wendeJahreszeitAn() {
   const gruss = $("start-gruss");
   gruss.textContent = aktuellerGruss ? t(aktuellerGruss) : "";
   gruss.hidden = !aktuellerGruss;
+  const advent = thema === "advent";
+  $("start-kerzen").hidden = !advent;
+  $("start-kerzen").innerHTML = advent ? adventBild(datum) : "";
+  const rest = advent ? countdownText(datum) : "";
+  $("start-countdown").textContent = rest;
+  $("start-countdown").hidden = !rest;
   aktualisiereSchnee();
 }
 setInterval(wendeJahreszeitAn, 30 * 60 * 1000);   // um Mitternacht wechselt das Thema von selbst
@@ -2633,6 +2912,9 @@ async function ladeSaison() {
   if (!saisonSeite.hidden) zeichneSaisonkalender();
 }
 
+// In products.json auf "verfuegbar": false? Dann nicht als "gibt es jetzt" anpreisen (im Kalender bleibt es).
+const ausverkauft = (name) => produkte.length > 0 && alleProduktNamen.includes(name) && !produkte.some((p) => p.name === name);
+
 // --- Leiste auf der Startseite: was es JETZT gibt ---
 function zeichneSaisonLeiste() {
   const leiste = $("saison-leiste");
@@ -2642,7 +2924,7 @@ function zeichneSaisonLeiste() {
   $("saison-jetzt").textContent = t("Jetzt im {monat}:", { monat: monatName(m) });
   for (const art of ["frisch", "lager"]) {
     const zeile = $(art === "frisch" ? "sl-frisch" : "sl-lager");
-    const namen = saison.produkte.filter((p) => saisonArt(p, m) === art).map((p) => saisonName(p.name));
+    const namen = saison.produkte.filter((p) => saisonArt(p, m) === art && !ausverkauft(p.name)).map((p) => saisonName(p.name));
     zeile.hidden = namen.length === 0;   // leere Zeile ausblenden
     zeile.querySelector(".chips").replaceChildren(...namen.map((n) => neu("span", `chip chip-${art}`, n)));
   }

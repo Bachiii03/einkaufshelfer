@@ -104,6 +104,9 @@
         "Wenn Sie nach dem Einkauf melden, dass etwas gefehlt hat, schicken wir die ausgewählten Produkte, Ihren optionalen Text und den Zeitpunkt über den Dienst Web3Forms (web3forms.com) per E-Mail an uns. Wir fragen dabei keinen Namen und keine Kontaktdaten ab – bitte tragen Sie auch keine persönlichen Daten ein.",
         "Ohne Internet wird die Meldung kurz auf dem Gerät gespeichert und später gesendet."
       ] },
+      { "titel": "Frage „Woher kommen Sie?“", "nur_mit_herkunft": true, "text": [
+        "Am Tablet im Hofladen können Sie nach dem Einkauf freiwillig Ihre Postleitzahl antippen. Gezählt wird nur, wie oft jede Postleitzahl vorkommt – ohne Namen, Uhrzeit oder Einkauf. Einmal pro Woche schicken wir uns diese Zahlen über den Dienst Web3Forms per E-Mail."
+      ] },
       { "titel": "Wünsche & Feedback", "text": [
         "Wenn Sie uns über „Wünsche & Feedback“ schreiben, senden wir das gewählte Thema, Ihre Nachricht, den Zeitpunkt und – nur wenn Sie sie angeben – Ihre Kontaktdaten über den Dienst Web3Forms per E-Mail an uns.",
         "Ihre Kontaktdaten verwenden wir ausschließlich, um Ihnen zu antworten, und löschen die Nachricht, sobald Ihr Anliegen erledigt ist. Ohne Kontaktangabe bleibt Ihre Nachricht anonym."
@@ -113,7 +116,7 @@
         "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreiben Sie uns dazu einfach eine E-Mail.",
         "Sie können sich außerdem bei der Österreichischen Datenschutzbehörde beschweren (www.dsb.gv.at)."
       ] },
-      { "titel": "Stand", "text": ["November 2026"] }
+      { "titel": "Stand", "text": ["Dezember 2026"] }
     ]
   },
   "so_gehts": {

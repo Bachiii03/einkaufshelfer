@@ -231,6 +231,16 @@ function pruefeBildschirmschoner() {
       }
     }
   }
+  const hk = d.herkunft;
+  if (hk !== undefined) {
+    if (!hk || typeof hk !== "object" || Array.isArray(hk)) fehler.push('inhalte.json, "herkunft": muss so aussehen: { "aktiv": false, "orte": ["2000 Stockerau"] }');
+    else {
+      if (typeof hk.aktiv !== "boolean") fehler.push('inhalte.json, "herkunft": "aktiv" muss true oder false sein (ohne Anführungszeichen).');
+      if (!Array.isArray(hk.orte) || !hk.orte.every((o) => typeof o === "string" && /^[1-9]\d{3} \S/.test(o))) {
+        fehler.push('inhalte.json, "herkunft": "orte" muss eine Liste wie ["2000 Stockerau", "2100 Korneuburg"] sein (4 Ziffern, Leerzeichen, Ort).');
+      }
+    }
+  }
   const st = d.startseite;
   if (st !== undefined) {
     if (!st || typeof st !== "object" || Array.isArray(st)) {
@@ -342,7 +352,15 @@ function pruefeTexte(produktNamen) {
         }
       });
       if (!rz || !istTextListe(rz.schritte)) fehler.push(`${wer}: braucht eine Liste "schritte" mit Text.`);
+      if (rz && rz.monate !== undefined && !(Array.isArray(rz.monate) && rz.monate.every((m) => Number.isInteger(m) && m >= 1 && m <= 12))) {
+        fehler.push(`${wer}: "monate" muss eine Liste von Monaten sein, z. B. [11,12,1,2] (1 = Jänner).`);
+      }
     });
+    const inhalte = leseJson("inhalte.json");
+    const woche = inhalte && inhalte.rezept_der_woche;
+    if (istText(woche) && woche.trim() !== "automatisch" && !r.rezepte.some((x) => x && istText(x.titel) && x.titel.trim() === woche.trim())) {
+      fehler.push(`inhalte.json: "rezept_der_woche" "${woche}" gibt es in rezepte.json nicht (genau gleich schreiben oder "automatisch").`);
+    }
   }
 
   const g = leseJson("geschichten.json");
