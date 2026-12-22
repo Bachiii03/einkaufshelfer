@@ -1992,7 +1992,7 @@ html[data-thema="advent"] .deko-rand { background-image: url("bilder/jahreszeite
   .kasse:has(.btn-leergut[hidden]) .btn-neu { grid-column: 1 / -1; }
   .btn-leergut svg { width: 28px; height: 28px; }
   .btn-leergut .lg-text strong { font-size: .98rem; line-height: 1.1; }
-  .btn-leergut .lg-text small { display: none; }   /* Betrag steht ohnehin in der Leergut-Zeile */
+  .btn-leergut .lg-text small { font-size: .85rem; line-height: 1.1; }
   .summe-zeile { margin-bottom: 6px; }
   .summe-label { font-size: 1.35rem; }
   .summe-betrag { font-size: 40px; }
@@ -2248,7 +2248,19 @@ html[data-thema="advent"] .schoner-fuss { padding-bottom: 19vh; }
   .flamme, html[data-thema="advent"] .deko-girlande::before, html[data-thema="advent"] .deko-girlande::after { animation: none; }
 }
 @media (min-width: 800px) and (orientation: portrait) {
-  .btn-leergut svg { display: none; }
+  .kasse .btn-leergut { grid-column: 1 / -1; grid-row: auto; }
+  .kasse .btn-neu { grid-column: 1 / -1; grid-row: auto; margin: 8px 0 0; }
+}
+
+/* Leergut-Knopf: grünes Schild mit dem Betrag, der pro Stück abgezogen wird */
+.lg-schild { flex: none; padding: 4px 10px; border-radius: 8px; background: var(--gruen); color: #fff; text-align: center; line-height: 1.1; }
+.lg-schild[hidden] { display: none; }
+.lg-schild b { display: block; font-family: var(--schrift-titel); font-size: 1.15rem; white-space: nowrap; }
+.lg-schild small { display: block; font-size: .8rem; font-weight: 700; }
+@media (min-width: 800px) {
+  .kasse { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }
+  .lg-schild { padding: 4px 7px; }
+  .lg-schild b { font-size: 1.05rem; }
 }
 
 /* Startseite schmal: Sprachknopf oben rechts in der Ecke; Tablet hoch: Rechner breit, darunter zwei Kacheln */

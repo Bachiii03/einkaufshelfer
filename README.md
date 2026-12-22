@@ -50,7 +50,7 @@ Handy-Browser: Datei öffnen → Stift-Symbol ✏️.
 
 ## Leergut und Einsatz
 
-Im Warenkorb gibt es den Knopf **„Leergut zurückgeben“**. Jedes Antippen = eine leere
+Im Warenkorb gibt es den Knopf **„Leergut zurückgeben“** mit grünem Schild „−0,50 € pro Stück“ (Betrag kommt aus `products.json`). Jedes Antippen = eine leere
 Flasche bzw. ein Glas; der Einsatz wird von der Summe abgezogen (eigene grüne Zeile mit
 Minus-Betrag, Anzahl mit −/+ änderbar).
 

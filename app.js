@@ -153,7 +153,8 @@ const ENGLISCH = {
   "Abbrechen": "Cancel",
   // Leergut
   "Flasche oder Glas": "Bottle or jar",
-  "{betrag} je {art}": "{betrag} per {art}",
+  "pro Stück": "each",
+  "Einsatz wird abgezogen": "Deposit is deducted",
   "Flasche": "Bottle",
   "Glas": "Jar",
   "Leergut zurückgeben": "Return empties",
@@ -739,12 +740,11 @@ function zeichneWarenkorb() {
   // Summe im Warenkorb; "Fertig" nur, wenn etwas drin ist (auch nur Leergut ist erlaubt)
   const zahl = zahlBetrag();
   $("leergut-knopf").hidden = leergutArten.length === 0;
-  // Erklärzeile unter dem Knopf, bei nur einem Betrag: "−0,50 € je Flasche oder Glas"
+  // Im Knopf, bei nur einem Betrag: "Flasche/Glas" und das grüne Schild "−0,50 € pro Stück"
   const einzige = leergutArten.length === 1 ? leergutArten[0] : null;
-  const art = einzige ? leergutName(einzige).kurz : "";
-  $("leergut-info").textContent = einzige
-    ? t("{betrag} je {art}", { betrag: euro(-einzige.cent), art: sprache === "en" ? art.toLowerCase() : art })
-    : "";
+  $("leergut-info").textContent = einzige ? leergutName(einzige).kurz.replace(/ (oder|or) /, "/") : t("Einsatz wird abgezogen");
+  $("leergut-schild").hidden = !einzige;
+  $("leergut-betrag").textContent = einzige ? euro(-einzige.cent) : "";
   $("einsatz-hinweis").hidden = !zahl.verrechnet;
   if (warenkorb.length) {
     el.summeBetrag.textContent = euro(zahl.cent);
