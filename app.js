@@ -28,6 +28,7 @@ let andersZaehler = 0;
 let eingabe = "";       // Text im Ziffernfeld, z. B. "3,7"
 let letzteAktivitaet = Date.now();
 let leergutArten = [];       // Rückgabe-Arten aus products.json ("einsatz"), z. B. Saftflasche, Honigglas
+let rezepteZeigen = false;    // aus inhalte.json: "rezepte_zeigen" (false = Kachel zeigt "Kommt bald")
 let saisonZeigen = false;     // aus inhalte.json: "saisonkalender_zeigen" (false = Leiste und Folie ausgeblendet)
 let einsatzAuszahlen = false; // aus inhalte.json: darf bei mehr Leergut als Einkauf Geld aus der Kassa genommen werden?
 let neuTimer = null;
@@ -155,6 +156,7 @@ const ENGLISCH = {
   // Leergut
   "Flasche oder Glas": "Bottle or jar",
   "pro Stück": "each",
+  "Hier finden Sie bald Ideen zum Kochen mit unseren Produkten.": "Soon you will find cooking ideas with our products here.",
   "Hier lesen Sie bald Neues vom Hof und was die Zeitung über uns schreibt.": "Soon you can read farm news here, and what the newspapers write about us.",
   "Flasche": "Bottle",
   "Glas": "Jar",
@@ -1458,14 +1460,18 @@ function zeigeRechner() {
 }
 
 let baldTitel = "";
+const BALD_TEXT = {
+  rezepte: "Hier finden Sie bald Ideen zum Kochen mit unseren Produkten.",
+  neuigkeiten: "Hier lesen Sie bald Neues vom Hof und was die Zeitung über uns schreibt.",
+};
 function zeigeBald(titel) {
   baldTitel = titel;
-  const news = titel === SEITEN_TITEL.neuigkeiten;
+  const art = Object.keys(SEITEN_TITEL).find((k) => SEITEN_TITEL[k] === titel);
+  const bild = document.querySelector(`.start-kachel[data-seite="${art}"] svg`);   // gleiches Bild wie auf der Kachel
   $("bald-titel").textContent = t(titel);
-  $("bald-bild").toggleAttribute("hidden", !news);
-  $("bald-text").textContent = t(news
-    ? "Hier lesen Sie bald Neues vom Hof und was die Zeitung über uns schreibt."
-    : "Diese Seite ist noch in Arbeit. Schauen Sie bald wieder vorbei!");
+  $("bald-bild").toggleAttribute("hidden", !bild);
+  $("bald-bild").innerHTML = bild ? bild.innerHTML : "";
+  $("bald-text").textContent = t(BALD_TEXT[art] || "Diese Seite ist noch in Arbeit. Schauen Sie bald wieder vorbei!");
   startseite.hidden = true;
   seite.hidden = true;
   saisonSeite.hidden = true;
@@ -1525,6 +1531,8 @@ async function ladeSeiten() {
 }
 
 function zeigeSeite(art) {
+  // Rezepte vorerst ausgeblendet? (Schalter "rezepte_zeigen" in inhalte.json)
+  if (art === "rezepte" && !rezepteZeigen) return zeigeBald(SEITEN_TITEL.rezepte);
   // Neuigkeiten vorerst ausgeblendet? (Schalter "neuigkeiten_sichtbar" in geschichten.json)
   if (art === "neuigkeiten" && !geschichten.sichtbar) return zeigeBald(SEITEN_TITEL.neuigkeiten);
   // Wünsche & Feedback braucht den Web3Forms-Schlüssel – ohne ihn "Kommt bald"
@@ -1933,6 +1941,8 @@ async function ladeInhalte() {
     const antwort = await fetch("inhalte.json", { cache: "no-store" });
     if (!antwort.ok) throw new Error("HTTP " + antwort.status);
     const inhalte = await antwort.json();
+    rezepteZeigen = !(inhalte.startseite && inhalte.startseite.rezepte_zeigen === false);
+    $("rezepte-bald").hidden = rezepteZeigen;   // Schild "Kommt bald" auf der Kachel
     rezeptEinst = typeof inhalte.rezept_der_woche === "string" ? inhalte.rezept_der_woche.trim() : "";
     bestimmeRezeptDerWoche();
     herkunftEinst = inhalte.herkunft && typeof inhalte.herkunft === "object" ? inhalte.herkunft : null;
@@ -1976,7 +1986,7 @@ function bestimmeRezeptDerWoche() {
     const woche = Math.floor((tag + 3) / 7);   // 1.1.1970 war ein Donnerstag → Wochen beginnen am Montag
     rezeptDerWoche = auswahl.length ? auswahl[woche % auswahl.length].titel : "";
   }
-  setzeTeaser("teaser-rezept", rezeptDerWoche);
+  setzeTeaser("teaser-rezept", rezepteZeigen ? rezeptDerWoche : "");
 }
 
 // Kachel "Neuigkeiten & Presse": "Neu im Laden: …" aus inhalte.json – ist das leer, der neueste Beitrag
@@ -2161,6 +2171,7 @@ function folieSaison() {
 }
 
 function folieRezept() {
+  if (!rezepteZeigen) return null;
   const titel = (rezeptDerWoche || "").trim();
   if (!titel) return null;
   const r = rezepte.find((x) => x.titel.trim() === titel);

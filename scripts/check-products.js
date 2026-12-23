@@ -249,6 +249,8 @@ function pruefeBildschirmschoner() {
       fehler.push('inhalte.json, "startseite": "ueber_uns_zeigen" muss true oder false sein (ohne Anführungszeichen).');
     } else if (st.saisonkalender_zeigen !== undefined && typeof st.saisonkalender_zeigen !== "boolean") {
       fehler.push('inhalte.json, "startseite": "saisonkalender_zeigen" muss true oder false sein (ohne Anführungszeichen).');
+    } else if (st.rezepte_zeigen !== undefined && typeof st.rezepte_zeigen !== "boolean") {
+      fehler.push('inhalte.json, "startseite": "rezepte_zeigen" muss true oder false sein (ohne Anführungszeichen).');
     }
   }
   const b = d.bildschirmschoner;

@@ -172,12 +172,13 @@ Die automatische Prüfung kontrolliert auch diese Einstellungen (Zahlen, Uhrzeit
 In **`inhalte.json`**:
 
 ```json
-"startseite": { "ueber_uns_zeigen": false, "saisonkalender_zeigen": false },
+"startseite": { "ueber_uns_zeigen": false, "saisonkalender_zeigen": false, "rezepte_zeigen": false },
 "kinderecke": { "aktiv": false, "kinder_minuten": 3 }
 ```
 
 - `ueber_uns_zeigen`: `true` = Knopf „Über uns“ auf der Startseite zeigen, `false` = ausblenden.
 - `saisonkalender_zeigen`: `true` = Saisonkalender auf der Startseite und im Bildschirmschoner zeigen, `false` = ausblenden.
+- `rezepte_zeigen`: `true` = Rezepte zeigen (auch im Bildschirmschoner), `false` = die Kachel zeigt „Kommt bald“.
 - `kinderecke` → `aktiv`: `true` = Knopf „Für Kinder“ zeigen, `false` = ausblenden.
 - Die Seiten selbst bleiben erhalten – nur die Knöpfe verschwinden.
 
