@@ -28,6 +28,7 @@ let andersZaehler = 0;
 let eingabe = "";       // Text im Ziffernfeld, z. B. "3,7"
 let letzteAktivitaet = Date.now();
 let leergutArten = [];       // Rückgabe-Arten aus products.json ("einsatz"), z. B. Saftflasche, Honigglas
+let saisonZeigen = false;     // aus inhalte.json: "saisonkalender_zeigen" (false = Leiste und Folie ausgeblendet)
 let einsatzAuszahlen = false; // aus inhalte.json: darf bei mehr Leergut als Einkauf Geld aus der Kassa genommen werden?
 let neuTimer = null;
 let dankeTimer = null;
@@ -154,7 +155,7 @@ const ENGLISCH = {
   // Leergut
   "Flasche oder Glas": "Bottle or jar",
   "pro Stück": "each",
-  "nicht alle Flaschen": "not all bottles",
+  "Hier lesen Sie bald Neues vom Hof und was die Zeitung über uns schreibt.": "Soon you can read farm news here, and what the newspapers write about us.",
   "Flasche": "Bottle",
   "Glas": "Jar",
   "Pfand zurückgeben": "Return deposit",
@@ -729,7 +730,6 @@ function zeichneWarenkorb() {
   $("leergut-knopf").hidden = leergutArten.length === 0;
   // Im Knopf, bei nur einem Betrag: das grüne Schild "−0,50 € pro Stück"
   const einzige = leergutArten.length === 1 ? leergutArten[0] : null;
-  $("leergut-info").textContent = t("nicht alle Flaschen");
   $("leergut-schild").hidden = !einzige;
   $("leergut-betrag").textContent = einzige ? euro(-einzige.cent) : "";
   $("einsatz-hinweis").hidden = !zahl.verrechnet;
@@ -1460,7 +1460,12 @@ function zeigeRechner() {
 let baldTitel = "";
 function zeigeBald(titel) {
   baldTitel = titel;
+  const news = titel === SEITEN_TITEL.neuigkeiten;
   $("bald-titel").textContent = t(titel);
+  $("bald-bild").toggleAttribute("hidden", !news);
+  $("bald-text").textContent = t(news
+    ? "Hier lesen Sie bald Neues vom Hof und was die Zeitung über uns schreibt."
+    : "Diese Seite ist noch in Arbeit. Schauen Sie bald wieder vorbei!");
   startseite.hidden = true;
   seite.hidden = true;
   saisonSeite.hidden = true;
@@ -1937,6 +1942,9 @@ async function ladeInhalte() {
     kinderEinstellen(inhalte.kinderecke);
     // "Über uns" auf der Startseite: "startseite": { "ueber_uns_zeigen": false } blendet den Knopf aus
     $("start-ueber").hidden = !!(inhalte.startseite && inhalte.startseite.ueber_uns_zeigen === false);
+    // Saisonkalender (Leiste und Bildschirmschoner-Folie): "saisonkalender_zeigen": false blendet ihn aus
+    saisonZeigen = !(inhalte.startseite && inhalte.startseite.saisonkalender_zeigen === false);
+    zeichneSaisonLeiste();
     googleEinst = inhalte.google_bewertung && typeof inhalte.google_bewertung === "object" ? inhalte.google_bewertung : null;
     jahreszeitenEinst = inhalte.jahreszeiten && typeof inhalte.jahreszeiten === "object" ? inhalte.jahreszeiten : null;
     wendeJahreszeitAn();
@@ -1976,6 +1984,7 @@ function zeichneNeuTeaser() {
   const neuester = geschichten.sichtbar && geschichten.neuigkeiten.length ? geschichten.neuigkeiten[0].titel : "";
   $("teaser-neu-titel").textContent = t(neuImLaden.trim() ? "Neu im Laden:" : "Aktuell:");
   setzeTeaser("teaser-neu", neuImLaden.trim() || neuester);
+  $("neu-bald").hidden = geschichten.sichtbar;   // Schild "Kommt bald" auf der Kachel
 }
 
 function setzeTeaser(id, text) {
@@ -2135,6 +2144,7 @@ function saisonIcon(name) {
   return treffer ? produktIcons[treffer] : "";
 }
 function folieSaison() {
+  if (!saisonZeigen) return null;
   const m = aktuellerMonat();
   const reihe = neu("div", "folie-saison");
   ["frisch", "lager"].forEach((art) => saison.produkte
@@ -2926,7 +2936,7 @@ const ausverkauft = (name) => produkte.length > 0 && alleProduktNamen.includes(n
 // --- Leiste auf der Startseite: was es JETZT gibt ---
 function zeichneSaisonLeiste() {
   const leiste = $("saison-leiste");
-  leiste.hidden = saison.produkte.length === 0;
+  leiste.hidden = !saisonZeigen || saison.produkte.length === 0;
   if (leiste.hidden) return;
   const m = aktuellerMonat();
   $("saison-jetzt").textContent = t("Jetzt im {monat}:", { monat: monatName(m) });
@@ -3024,7 +3034,7 @@ function setzeSprache(neueSprache) {
   zeichneKacheln();                 // Kacheln + Warenkorb neu (mit übersetzten Namen)
   neuKnopfNormal();
   if (!el.tastatur.hidden) $("tastatur-titel").textContent = tastaturProdukt ? pName(tastaturProdukt) : t("Anderer Preis");
-  if (!bald.hidden && baldTitel) $("bald-titel").textContent = t(baldTitel);
+  if (!bald.hidden && baldTitel) zeigeBald(baldTitel);
   if (!seite.hidden && aktuelleSeite) zeigeSeite(aktuelleSeite);   // offene Seite neu aufbauen
   zeichneSaisonLeiste();
   if (!saisonSeite.hidden) zeichneSaisonkalender();

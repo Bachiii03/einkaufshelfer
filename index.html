@@ -66,7 +66,6 @@
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 5h6v7l3 5v24a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V17l3-5z"/><path d="M12 24h12"/><rect x="28" y="21" width="14" height="22" rx="3"/><rect x="27" y="16" width="16" height="5" rx="1.5"/></svg>
           <span class="lg-text">
             <strong data-i18n>Pfand zurückgeben</strong>
-            <small id="leergut-info"></small>
           </span>
           <!-- grünes Schild: so viel wird pro Stück abgezogen -->
           <span id="leergut-schild" class="lg-schild" hidden><b id="leergut-betrag"></b><small data-i18n>pro Stück</small></span>
@@ -305,6 +304,7 @@
 
         <!-- 3: Neuigkeiten & Presse -->
         <button type="button" class="start-kachel" data-seite="neuigkeiten">
+          <span id="neu-bald" class="start-bald" data-i18n hidden>Kommt bald</span>
           <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12h38v40H14a4 4 0 0 1-4-4zM48 22h6v26a4 4 0 0 1-4 4M16 20h26M16 28h10v8H16zM31 29h11M31 35h11M16 42h26M16 47h26"/></svg>
           <span class="start-titel" data-i18n>Neuigkeiten &amp; Presse</span>
           <span class="start-text" data-i18n>Was gibt's Neues am Hof? Und was die Zeitung über uns schreibt.</span>
@@ -345,9 +345,10 @@
   <!-- ===== Platzhalter "Kommt bald" ===== -->
   <div id="bald" class="bald" role="region" aria-labelledby="bald-titel" hidden>
     <div class="bald-karte">
+      <svg id="bald-bild" class="bald-bild" viewBox="0 0 64 64" aria-hidden="true" hidden><path d="M10 12h38v40H14a4 4 0 0 1-4-4zM48 22h6v26a4 4 0 0 1-4 4M16 20h26M16 28h10v8H16zM31 29h11M31 35h11M16 42h26M16 47h26"/></svg>
       <h2 id="bald-titel">Rezepte</h2>
       <p class="bald-gross" data-i18n>Kommt bald</p>
-      <p class="bald-text" data-i18n>Diese Seite ist noch in Arbeit. Schauen Sie bald wieder vorbei!</p>
+      <p id="bald-text" class="bald-text">Diese Seite ist noch in Arbeit. Schauen Sie bald wieder vorbei!</p>
       <button id="bald-zurueck" type="button" class="btn-haupt" data-i18n>Zurück zur Startseite</button>
     </div>
   </div>

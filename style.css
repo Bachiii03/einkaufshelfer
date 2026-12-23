@@ -833,6 +833,23 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .start-klein { min-height: 64px; padding: 0 36px; }
 
 /* ===== "Kommt bald" ===== */
+/* Schild rechts oben auf der Kachel */
+.start-kachel { position: relative; }
+.start-bald {
+  position: absolute;
+  top: 26px;
+  right: 18px;
+  padding: 6px 14px;
+  border: var(--rand);
+  border-radius: 999px;
+  background: var(--orange, #E8961E);
+  color: var(--tinte);
+  font-weight: 700;
+  font-size: 1.15rem;
+  transform: rotate(4deg);
+}
+.start-bald[hidden], .bald-bild[hidden] { display: none; }
+.bald-bild { width: 84px; height: 84px; fill: none; stroke: var(--braun); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .bald-karte {
   margin: auto;
   width: 100%;
@@ -1541,8 +1558,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .btn-leergut { justify-content: flex-start; text-align: left; }
 .btn-leergut .lg-text { flex: 1 1 auto; min-width: 0; }
 .btn-leergut .lg-text strong { display: block; font-size: 1.15rem; line-height: 1.2; }
-.btn-leergut .lg-text small { display: block; margin-top: 1px; font-size: .95rem; font-weight: 700; line-height: 1.2; color: var(--gruen); }
-.btn-leergut .lg-text small:empty { display: none; }
 
 /* ===== Kinderecke ===== */
 .start-kinder { display: inline-flex; align-items: center; gap: 10px; }
@@ -1992,7 +2007,6 @@ html[data-thema="advent"] .deko-rand { background-image: url("bilder/jahreszeite
   .kasse:has(.btn-leergut[hidden]) .btn-neu { grid-column: 1 / -1; }
   .btn-leergut svg { width: 28px; height: 28px; }
   .btn-leergut .lg-text strong { font-size: .98rem; line-height: 1.1; }
-  .btn-leergut .lg-text small { font-size: .85rem; line-height: 1.1; }
   .summe-zeile { margin-bottom: 6px; }
   .summe-label { font-size: 1.35rem; }
   .summe-betrag { font-size: 40px; }
@@ -2260,7 +2274,6 @@ html[data-thema="advent"] .schoner-fuss { padding-bottom: 19vh; }
 @media (min-width: 800px) {
   .kasse { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
   .kasse .btn-leergut { padding: 4px 6px; gap: 4px; }
-  .btn-leergut .lg-text small { white-space: nowrap; }
   .lg-schild { padding: 4px 6px; }
   .lg-schild b { font-size: 1.05rem; }
 }

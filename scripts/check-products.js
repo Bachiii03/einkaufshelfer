@@ -244,9 +244,11 @@ function pruefeBildschirmschoner() {
   const st = d.startseite;
   if (st !== undefined) {
     if (!st || typeof st !== "object" || Array.isArray(st)) {
-      fehler.push('inhalte.json, "startseite": muss so aussehen: { "ueber_uns_zeigen": true }');
+      fehler.push('inhalte.json, "startseite": muss so aussehen: { "ueber_uns_zeigen": true, "saisonkalender_zeigen": true }');
     } else if (st.ueber_uns_zeigen !== undefined && typeof st.ueber_uns_zeigen !== "boolean") {
       fehler.push('inhalte.json, "startseite": "ueber_uns_zeigen" muss true oder false sein (ohne Anführungszeichen).');
+    } else if (st.saisonkalender_zeigen !== undefined && typeof st.saisonkalender_zeigen !== "boolean") {
+      fehler.push('inhalte.json, "startseite": "saisonkalender_zeigen" muss true oder false sein (ohne Anführungszeichen).');
     }
   }
   const b = d.bildschirmschoner;
