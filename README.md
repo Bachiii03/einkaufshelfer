@@ -167,6 +167,13 @@ Gut zu wissen:
 
 Die automatische Prüfung kontrolliert auch diese Einstellungen (Zahlen, Uhrzeit-Format).
 
+## Laden-Tablet: holt sich Neues von selbst
+
+Das Laden-Tablet (einmal mit `?laden` geöffnet) lädt alle **2 Stunden** die neueste Website –
+Preise, Texte und Programm. Das passiert nur, wenn die Startseite seit mindestens 1 Minute
+unbenutzt ist und das Internet geht. Ein laufender Einkauf wird nie unterbrochen. Zusätzlich
+werden Preise und Texte wie bisher nach jedem Einkauf aufgefrischt.
+
 ## Startseite: Knöpfe ein- und ausblenden
 
 In **`inhalte.json`**:

@@ -2367,6 +2367,30 @@ document.addEventListener("visibilitychange", holeWachSperre);   // nach dem Zur
 window.addEventListener("pointerdown", holeWachSperre, { passive: true }); // manche Browser wollen erst einen Tipp
 holeWachSperre();
 
+// ===== Laden-Tablet: alle 2 Stunden die neueste Website holen =====
+// Lädt die ganze Seite neu (Preise, Texte und Programm). Nur wenn die Startseite unbenutzt dasteht
+// und das Internet geht – ein Einkauf wird nie unterbrochen, offline bleibt alles, wie es ist.
+const NEU_LADEN_MS = 2 * 60 * 60 * 1000;
+const NEU_LADEN_RUHE_MS = 60 * 1000;        // so lange muss niemand getippt haben
+const NEU_LADEN_PRUEF_MS = 60 * 1000;       // so oft nachsehen, ob es so weit ist
+const seiteGeladen = Date.now();
+let neuLadenLaeuft = false;
+
+const darfNeuLaden = () =>
+  IST_LADEN && startseiteRuhig() && Date.now() - letzteAktivitaet >= NEU_LADEN_RUHE_MS;
+
+async function neuesteWebsiteHolen() {
+  if (neuLadenLaeuft || Date.now() - seiteGeladen < NEU_LADEN_MS || !darfNeuLaden()) return;
+  neuLadenLaeuft = true;
+  try {
+    // HEAD geht am Service Worker vorbei: antwortet also nur, wenn das Internet wirklich da ist
+    const antwort = await fetch("sw.js", { method: "HEAD", cache: "no-store" });
+    if (antwort.ok && darfNeuLaden()) location.reload();   // inzwischen könnte jemand getippt haben
+  } catch { /* offline → in einer Minute wieder versuchen */ }
+  neuLadenLaeuft = false;
+}
+setInterval(neuesteWebsiteHolen, NEU_LADEN_PRUEF_MS);
+
 // ===== Jahreszeiten-Look =====
 // Dekoration nach Datum (Einstellungen in inhalte.json → "jahreszeiten"). Nur Zierde in Ecken und am Rand,
 // immer HINTER dem Inhalt (verdeckt nie Text oder Knöpfe). Ostern und der 1. Advent werden jedes Jahr berechnet.
