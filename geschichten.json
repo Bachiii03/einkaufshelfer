@@ -21,7 +21,7 @@
       "kurz": "Produkte antippen, Summe sehen, in die Kassa legen – unser Tablet rechnet für Sie zusammen.",
       "text": [
         "In unserem Hofladen hilft Ihnen jetzt ein Tablet beim Zusammenrechnen: Tippen Sie die Produkte an, die Sie mitnehmen, und der Einkaufshelfer zeigt Ihnen, wie viel Sie in die Kassa legen. Auf Wunsch rechnet er auch gleich das Wechselgeld aus.",
-        "Für Produkte ohne fixen Preis – zum Beispiel einen Speisekürbis – tippen Sie den Preis ein, der am Produkt steht. Leere Flaschen und Gläser ziehen Sie mit „Leergut zurückgeben“ einfach ab.",
+        "Für Produkte ohne fixen Preis – zum Beispiel einen Speisekürbis – tippen Sie den Preis ein, der am Produkt steht. Leere Pfandflaschen und Pfandgläser ziehen Sie mit „Pfand zurückgeben“ einfach ab.",
         "Der Einkaufshelfer funktioniert auch auf Ihrem eigenen Handy.",
         "Etwas war leer oder ausverkauft? Nach dem Einkauf können Sie es mit wenigen Tipps melden. Die Meldung kommt direkt per E-Mail zu uns."
       ]
@@ -170,7 +170,7 @@
       { "titel": "Ware nehmen", "text": "Alles ist abgepackt und hat einen festen Preis.", "icon": "schritt-ware" },
       { "titel": "Zusammenrechnen", "text": "Tippen Sie am Tablet auf die Produkte – oder auf Ihrem Handy.", "icon": "schritt-tablet" },
       { "titel": "In die Kassa legen", "text": "Den angezeigten Betrag in die Kassa legen. Die Wechselgeld-Hilfe zeigt, was Sie herausnehmen dürfen.", "icon": "schritt-kassa" },
-      { "titel": "Leergut zurück", "text": "Leere Flaschen und Gläser zurückstellen und am Tablet abziehen.", "icon": "schritt-leergut", "nur_mit_leergut": true }
+      { "titel": "Pfand zurück", "text": "Leere Pfandflaschen und Pfandgläser zurückstellen und am Tablet abziehen.", "icon": "schritt-leergut", "nur_mit_leergut": true }
     ],
     "hinweise": [
       "Rund um die Uhr geöffnet – Selbstbedienung",
@@ -184,7 +184,7 @@
       { "titel": "Take your goods", "text": "Everything is pre-packed and has a fixed price.", "icon": "schritt-ware" },
       { "titel": "Add it up", "text": "Tap the products on the tablet – or on your own phone.", "icon": "schritt-tablet" },
       { "titel": "Pay into the cash box", "text": "Put the amount shown into the cash box. The change helper shows what you may take out.", "icon": "schritt-kassa" },
-      { "titel": "Return empties", "text": "Put empty bottles and jars back and deduct them on the tablet.", "icon": "schritt-leergut", "nur_mit_leergut": true }
+      { "titel": "Return deposit", "text": "Put empty deposit bottles and jars back and deduct them on the tablet.", "icon": "schritt-leergut", "nur_mit_leergut": true }
     ],
     "hinweise": [
       "Open around the clock – self-service",

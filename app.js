@@ -154,18 +154,19 @@ const ENGLISCH = {
   // Leergut
   "Flasche oder Glas": "Bottle or jar",
   "pro Stück": "each",
-  "Einsatz wird abgezogen": "Deposit is deducted",
+  "nicht alle Flaschen": "not all bottles",
   "Flasche": "Bottle",
   "Glas": "Jar",
-  "Leergut zurückgeben": "Return empties",
+  "Pfand zurückgeben": "Return deposit",
   "Was bringen Sie zurück?": "What are you returning?",
-  "Der Einsatz wird von Ihrer Summe abgezogen.": "The deposit is deducted from your total.",
+  "Nur diese Flaschen und Gläser haben Pfand. Es wird von Ihrer Summe abgezogen.": "Only these bottles and jars carry a deposit. It is deducted from your total.",
+  "{art}, {betrag} pro Stück": "{art}, {betrag} each",
   "Fertig": "Done",
-  "Leergut: {anzahl} × {name}": "Empties: {anzahl} × {name}",
-  "je {betrag} Einsatz": "{betrag} deposit each",
+  "Pfand: {anzahl} × {name}": "Deposit: {anzahl} × {name}",
+  "je {betrag}": "{betrag} each",
   "{name}: eins weniger": "{name}: one less",
   "{name}: eins mehr": "{name}: one more",
-  "Der Einsatz wird mit Ihrem Einkauf verrechnet. Bitte nehmen Sie kein Geld aus der Kassa.": "The deposit is deducted from your purchase. Please do not take any money from the cash box.",
+  "Das Pfand wird mit Ihrem Einkauf verrechnet. Bitte nehmen Sie kein Geld aus der Kassa.": "The deposit is deducted from your purchase. Please do not take any money from the cash box.",
   "Bitte nehmen Sie": "Please take",
   "aus der Kassa.": "from the cash box.",
   "Hinzufügen": "Add",
@@ -554,13 +555,13 @@ function mengeAendern(schluessel, aenderung) {
 
 // Name und Detail einer Warenkorb-Zeile – immer in der aktuellen Sprache
 function zeileName(z) {
-  if (z.leergut) return t("Leergut: {anzahl} × {name}", { anzahl: z.menge, name: leergutName(z.leergut).kurz });
+  if (z.leergut) return t("Pfand: {anzahl} × {name}", { anzahl: z.menge, name: leergutName(z.leergut).kurz });
   if (!z.anders) return pName(z.produkt);
   if (z.eigenerName) return z.eigenerName;                 // selbst eingetippter Name
   return z.produkt ? pName(z.produkt) : t("Anderer Preis");
 }
 function zeileDetail(z) {
-  if (z.leergut) return t("je {betrag} Einsatz", { betrag: euro(-z.cent) });
+  if (z.leergut) return t("je {betrag}", { betrag: euro(-z.cent) });
   if (!z.anders) return einheitText(z.detail);
   if (z.produkt) return `${t("Preis am Produkt")} · ${euro(z.cent)}`;
   if (z.eigenerName) return `${t("Anderer Preis")} · ${euro(z.cent)}`;
@@ -630,8 +631,8 @@ function zeichneLeergutListe() {
     const anzahl = leergutEntwurf[a.schluessel] || 0;
     const li = neu("li", "leergut-zeile");
     const text = neu("div", "leergut-name");
-    text.append(neu("strong", "", `${n.kurz} – ${euro(a.cent)}`));
-    if (n.zusatz) text.append(neu("small", "", n.zusatz));
+    text.append(neu("strong", "", n.zusatz));
+    text.append(neu("small", "", t("{art}, {betrag} pro Stück", { art: n.kurz, betrag: euro(a.cent) })));
     const minus = rundKnopf("−", t("{name}: eins weniger", { name: n.kurz }), () => leergutZaehlen(a, -1));
     minus.disabled = anzahl === 0;
     const steuerung = neu("div", "leergut-steuerung");
@@ -664,22 +665,8 @@ function leergutUebernehmen() {
   zeigeMehrHinweis();
 }
 
-// Eine Flasche/ein Glas direkt in den Warenkorb (wie ein Produkt antippen)
-function leergutEinsDazu(a) {
-  const zeile = warenkorb.find((z) => z.schluessel === a.schluessel);
-  if (zeile) zeile.menge = Math.min(99, zeile.menge + 1);
-  else warenkorb.push({ schluessel: a.schluessel, produkt: "", detail: "", leergut: a, cent: -a.cent, menge: 1, anders: false });
-  zeichneWarenkorb();
-  el.liste.scrollTop = el.liste.scrollHeight;   // Leergut-Zeilen stehen unten → dorthin scrollen
-  zeigeMehrHinweis();
-}
-
-// Nur ein Einsatz-Betrag (z. B. alles 0,50 €) → jeder Tipp = eine Flasche/ein Glas.
-// Mehrere Beträge → Dialog zum Auswählen.
-$("leergut-knopf").addEventListener("click", () => {
-  if (leergutArten.length === 1) leergutEinsDazu(leergutArten[0]);
-  else oeffneLeergut();
-});
+// Immer zuerst der Dialog: Dort steht, WELCHE Flaschen und Gläser Pfand haben (nicht alle haben eines).
+$("leergut-knopf").addEventListener("click", oeffneLeergut);
 $("leergut-abbrechen").addEventListener("click", schliesseLeergut);
 $("leergut-fertig").addEventListener("click", leergutUebernehmen);
 
@@ -740,9 +727,9 @@ function zeichneWarenkorb() {
   // Summe im Warenkorb; "Fertig" nur, wenn etwas drin ist (auch nur Leergut ist erlaubt)
   const zahl = zahlBetrag();
   $("leergut-knopf").hidden = leergutArten.length === 0;
-  // Im Knopf, bei nur einem Betrag: "Flasche/Glas" und das grüne Schild "−0,50 € pro Stück"
+  // Im Knopf, bei nur einem Betrag: das grüne Schild "−0,50 € pro Stück"
   const einzige = leergutArten.length === 1 ? leergutArten[0] : null;
-  $("leergut-info").textContent = einzige ? leergutName(einzige).kurz.replace(/ (oder|or) /, "/") : t("Einsatz wird abgezogen");
+  $("leergut-info").textContent = t("nicht alle Flaschen");
   $("leergut-schild").hidden = !einzige;
   $("leergut-betrag").textContent = einzige ? euro(-einzige.cent) : "";
   $("einsatz-hinweis").hidden = !zahl.verrechnet;

@@ -2258,8 +2258,10 @@ html[data-thema="advent"] .schoner-fuss { padding-bottom: 19vh; }
 .lg-schild b { display: block; font-family: var(--schrift-titel); font-size: 1.15rem; white-space: nowrap; }
 .lg-schild small { display: block; font-size: .8rem; font-weight: 700; }
 @media (min-width: 800px) {
-  .kasse { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }
-  .lg-schild { padding: 4px 7px; }
+  .kasse { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
+  .kasse .btn-leergut { padding: 4px 6px; gap: 4px; }
+  .btn-leergut .lg-text small { white-space: nowrap; }
+  .lg-schild { padding: 4px 6px; }
   .lg-schild b { font-size: 1.05rem; }
 }
 

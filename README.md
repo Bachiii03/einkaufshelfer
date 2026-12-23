@@ -48,13 +48,14 @@ müssen als Datei vorhanden sein; Icons (`"icon"`) müssen in `bilder/icons.svg`
 *Kein „Edit file“ in der App?* Dann dieselben Schritte auf **github.com** im
 Handy-Browser: Datei öffnen → Stift-Symbol ✏️.
 
-## Leergut und Einsatz
+## Pfand
 
-Im Warenkorb gibt es den Knopf **„Leergut zurückgeben“** mit grünem Schild „−0,50 € pro Stück“ (Betrag kommt aus `products.json`). Jedes Antippen = eine leere
-Flasche bzw. ein Glas; der Einsatz wird von der Summe abgezogen (eigene grüne Zeile mit
-Minus-Betrag, Anzahl mit −/+ änderbar).
+Im Warenkorb gibt es den Knopf **„Pfand zurückgeben“** mit grünem Schild „−0,50 € pro Stück“
+(Betrag kommt aus `products.json`). Er öffnet ein Fenster, das zeigt, **welche** Flaschen und
+Gläser Pfand haben. Dort wählt man mit −/+ die Anzahl; nach „Fertig“ wird das Pfand abgezogen.
+In den Dateien heißt das Pfand weiterhin `einsatz` – bitte diese Wörter nicht umbenennen.
 
-In **`products.json`** bei jedem Produkt mit Einsatz:
+In **`products.json`** bei jedem Produkt mit Pfand:
 
 ```json
 "einsatz": 0.50, "einsatz_art": "Flasche"
@@ -62,19 +63,18 @@ In **`products.json`** bei jedem Produkt mit Einsatz:
 
 - `einsatz`: Betrag in Euro mit **Punkt**, zwischen 0.05 und 5.
 - `einsatz_art`: `"Flasche"` oder `"Glas"` – Pflicht, sobald `einsatz` dasteht.
-- Alle Produkte mit **gleichem Betrag** zählen gleich – unter dem Knopf steht klein
-  „−0,50 € je Flasche oder Glas“.
-- Hat ein Produkt einmal einen **anderen** Einsatz (z. B. 1.00), öffnet der Knopf automatisch
-  einen Dialog „Was bringen Sie zurück?“ mit einer Zeile pro Betrag.
-- Der Text bei `"info"` (z. B. „inkl. 0,50 € Einsatz“) bleibt, wie er ist – den bitte selbst
-  mitändern, wenn sich der Einsatz ändert.
-- Auch ausverkaufte Produkte (`"verfuegbar": false`) bleiben im Leergut-Dialog, damit man ihre
+- Nur Produkte mit `einsatz` stehen im Fenster. Hat ein Produkt kein Pfand, die beiden Angaben weglassen.
+- Produkte mit **gleichem Betrag** stehen in einer Zeile; ein anderer Betrag (z. B. 1.00) bekommt
+  automatisch eine eigene Zeile.
+- Der Text bei `"info"` (z. B. „inkl. 0,50 € Pfand“) bleibt, wie er ist – den bitte selbst
+  mitändern, wenn sich das Pfand ändert.
+- Auch ausverkaufte Produkte (`"verfuegbar": false`) bleiben im Pfand-Fenster, damit man ihre
   Flaschen trotzdem zurückgeben kann.
 
 In **`inhalte.json`**: `"einsatz_auszahlen": false`
 
-- `false` (Standard): Ist das Leergut mehr wert als der Einkauf, steht die Summe auf 0,00 € und
-  der Hinweis „Der Einsatz wird mit Ihrem Einkauf verrechnet. Bitte nehmen Sie kein Geld aus der
+- `false` (Standard): Ist das Pfand mehr wert als der Einkauf, steht die Summe auf 0,00 € und
+  der Hinweis „Das Pfand wird mit Ihrem Einkauf verrechnet. Bitte nehmen Sie kein Geld aus der
   Kassa.“ erscheint.
 - `true`: Dann zeigt die Danke-Seite „Bitte nehmen Sie X € aus der Kassa.“ (ohne Wechselgeld-Hilfe).
 
