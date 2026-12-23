@@ -146,7 +146,7 @@ nur (es wird dabei kein Knopf gedrückt). Einstellungen in **`inhalte.json`**:
 Die Folien (leere werden übersprungen):
 
 1. Willkommen mit Logo
-2. Advent-Gruß mit Kerzen und Countdown (nur im Advent-Look)
+2. Advent-Gruß mit Kerzen (nur im Advent-Look)
 3. „Zum ersten Mal hier? So geht's:“ mit den 4 Schritten (aus `geschichten.json` → `so_gehts`)
 4. Beliebte Produkte mit Bild und Preis, 3–4 auf einmal (`"beliebt": true` in `products.json`)
 5. „Rezept der Woche“ (ein Foto erscheint, wenn beim Rezept `"foto": "bilder/…jpg"` steht)
@@ -262,8 +262,7 @@ Zwischen 3. November und dem 1. Advent gibt es kein Thema. Überschneiden sich z
 besondere (Ostern vor Frühling, Kürbis vor Herbst, Advent vor Winter).
 
 **Advent:** Tannengirlande mit Lichtern, Schneehauben, rote Masche und eine Winterlandschaft. Beim Gruß
-brennen so viele Kerzen, wie schon Adventsonntage waren, und bis 23.12. steht dort „Noch … Mal schlafen
-bis Weihnachten“. Ab Silvester erscheint ein Glücksklee. Der Bildschirmschoner hat dafür eine eigene Folie.
+brennen so viele Kerzen, wie schon Adventsonntage waren. Ab Silvester erscheint ein Glücksklee. Der Bildschirmschoner hat dafür eine eigene Folie.
 
 **Schneefall (Winter und Advent):** Auf der Startseite und im Bildschirmschoner fällt tagsüber ganz
 langsam ein wenig Schnee – auf der Startseite **hinter** Kacheln, Leiste und Knöpfen, also nur auf

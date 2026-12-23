@@ -120,8 +120,6 @@ const ENGLISCH = {
   "{name}, {einheit}, {preis} – in den Warenkorb, schon {anzahl} im Korb": "{name}, {einheit}, {preis} – add to basket, {anzahl} already in it",
   "derzeit aus": "sold out",
   "Zutaten gleich in den Warenkorb legen:": "Add ingredients to your basket:",
-  "Noch {n} Mal schlafen bis Weihnachten": "{n} more sleeps until Christmas",
-  "Nur noch einmal schlafen bis Weihnachten": "Just one more sleep until Christmas",
   "Wir wünschen Ihnen schöne Feiertage!": "We wish you happy holidays!",
   "Wir wünschen alles Gute im neuen Jahr!": "We wish you all the best for the new year!",
   "Ihr Einkauf": "Your basket",
@@ -2492,21 +2490,14 @@ function adventBild(datum) {
   return '<svg viewBox="-4 0 136 84">' + kerzen + '<path d="' + gruen + '" fill="none" stroke="#33261A" stroke-width="5.4" stroke-linecap="round"/><path d="' + gruen +
     '" fill="none" stroke="#2F6B3A" stroke-width="3" stroke-linecap="round"/><g fill="#CF3A31" ' + rand + '><circle cx="36" cy="72" r="5"/><circle cx="64" cy="74" r="5"/><circle cx="92" cy="72" r="5"/></g></svg>';
 }
-// "Noch 2 Mal schlafen bis Weihnachten" (bis 23. Dezember)
-function countdownText(datum) {
-  if (datum.getMonth() < 10 || mmtt(datum) >= 1224) return "";
-  const n = Math.round((new Date(datum.getFullYear(), 11, 24) - new Date(datum.getFullYear(), datum.getMonth(), datum.getDate())) / 86400000);
-  return n === 1 ? t("Nur noch einmal schlafen bis Weihnachten") : t("Noch {n} Mal schlafen bis Weihnachten", { n });
-}
 // Folie im Bildschirmschoner
 function folieAdvent() {
   if (aktuellesThema !== "advent") return null;
   const bild = neu("div", "folie-kerzen");
   bild.innerHTML = adventBild(heute());
   const wunsch = t(istNeujahr(heute()) ? "Wir wünschen alles Gute im neuen Jahr!" : "Wir wünschen Ihnen schöne Feiertage!");
-  const rest = countdownText(heute());
   return plakat("rot", [bild], neu("h2", "folie-titel", t(aktuellerGruss)),
-    neu("p", "folie-text", wunsch), rest ? neu("p", "start-countdown folie-countdown", rest) : null);
+    neu("p", "folie-text", wunsch));
 }
 
 function wendeJahreszeitAn() {
@@ -2524,9 +2515,6 @@ function wendeJahreszeitAn() {
   const advent = thema === "advent";
   $("start-kerzen").hidden = !advent;
   $("start-kerzen").innerHTML = advent ? adventBild(datum) : "";
-  const rest = advent ? countdownText(datum) : "";
-  $("start-countdown").textContent = rest;
-  $("start-countdown").hidden = !rest;
   aktualisiereSchnee();
 }
 setInterval(wendeJahreszeitAn, 30 * 60 * 1000);   // um Mitternacht wechselt das Thema von selbst

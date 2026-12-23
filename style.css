@@ -2178,8 +2178,7 @@ html[data-thema="advent"] .deko-rand { background-image: url("bilder/jahreszeite
    Alles liegt hinter dem Inhalt oder am Rand der Kacheln und fängt keine Tipps ab. */
 .deko-girlande { display: none; }
 .start-gruss-zeile { display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px; }
-.kerzen[hidden], .start-countdown[hidden], .danke-gruss[hidden] { display: none; }
-.start-countdown { margin: 0; padding: 2px 14px; border: 2px solid var(--tinte); border-radius: 999px; background: #B3261E; color: var(--weiss); font-weight: 700; }
+.kerzen[hidden], .danke-gruss[hidden] { display: none; }
 .kerzen svg { display: block; height: 66px; width: auto; }
 .flamme { animation: flamme 2.6s ease-in-out infinite; }
 .flamme:nth-of-type(2n) { animation-delay: -1.2s; }
@@ -2335,7 +2334,6 @@ html[data-thema="advent"] .folie { padding-top: 88px; }
 .plakat .folie-logo, html[data-thema="advent"] .plakat .folie-logo { width: 100%; height: auto; max-width: 420px; max-height: 100%; object-fit: contain; }
 .folie-kerzen { width: 100%; }
 .folie-kerzen svg { width: 100%; height: auto; max-height: 38vh; }
-.folie-countdown { font-size: clamp(19px, 3.2vmin, 32px); padding: 6px 20px; }
 .folie-icon-gross { width: min(26vmin, 80%); height: auto; aspect-ratio: 1; }
 .plakat .folie-icons { display: grid; grid-template-columns: repeat(2, auto); gap: 3vmin; }
 .plakat .folie-icon { width: 17vmin; height: 17vmin; }
