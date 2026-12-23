@@ -9,7 +9,7 @@ const path = require("path");
 const ORDNER = path.join(__dirname, "..");
 const DATEI = path.join(ORDNER, "products.json");
 
-const KATEGORIEN = ["Gemüse", "Obst & Getränke", "Öle", "Milch & Eier", "Vorrat & Gläser"];
+const KATEGORIEN = ["Gemüse", "Obst & Getränke", "Öle", "Milch & Eier", "Vorrat & Gläser", "Eis"];
 const PREIS_MIN = 0.1;
 const PREIS_MAX = 100;
 const NAME_MAX = 30;

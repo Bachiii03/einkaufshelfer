@@ -106,6 +106,7 @@ const ENGLISCH = {
   "Öle": "Oils",
   "Milch & Eier": "Milk & Eggs",
   "Vorrat & Gläser": "Pantry & Jars",
+  "Eis": "Ice cream",
   "Produkte": "Products",
   "Die Preisliste konnte nicht geladen werden. Bitte die Seite neu laden.": "The price list could not be loaded. Please reload the page.",
   "Warenkorb": "Basket",
@@ -345,6 +346,7 @@ function einheitText(einheit) {
     .replace(/^1 Stück$/, "1 piece")
     .replace(/(\d+) Stück/, "$1 pieces")
     .replace("Glas", "jar")
+    .replace("Becher", "tub")
     .replace("Liter", "litre");
 }
 

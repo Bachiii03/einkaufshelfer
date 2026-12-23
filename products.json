@@ -42,7 +42,7 @@
     { "name": "Vollmilch", "name_en": "Whole milk", "icon": "milch", "kategorie": "Milch & Eier", "beliebt": true, "verfuegbar": true,
       "info": "inkl. 0,50 € Pfand", "info_en": "incl. €0.50 bottle deposit",
       "einsatz": 0.50, "einsatz_art": "Flasche",
-      "groessen": [ { "einheit": "1 Liter", "preis": 2.20 } ] },
+      "groessen": [ { "einheit": "1 Liter", "preis": 2.40 } ] },
     { "name": "Naturjoghurt", "name_en": "Natural yoghurt", "icon": "naturjoghurt", "kategorie": "Milch & Eier", "beliebt": false, "verfuegbar": true,
       "groessen": [ { "einheit": "250 ml", "preis": 1.20 } ] },
     { "name": "Fruchtjoghurt", "name_en": "Fruit yoghurt", "icon": "fruchtjoghurt", "kategorie": "Milch & Eier", "beliebt": false, "verfuegbar": true,
@@ -58,11 +58,18 @@
       "groessen": [ { "einheit": "500 g", "preis": 6.50 } ] },
     { "name": "Eingelegtes", "name_en": "Pickles", "icon": "eingelegtes", "kategorie": "Vorrat & Gläser", "beliebt": false, "verfuegbar": true,
       "info": "Pfefferoni, Essiggurkerl, Rote Rüben, Puszta-Salat", "info_en": "Hot peppers, gherkins, beetroot, Puszta salad",
-      "groessen": [ { "einheit": "1 Glas", "preis": 3.50 } ] },
+      "groessen": [ { "einheit": "1 Glas", "preis": 4.00 } ] },
     { "name": "Müsli", "name_en": "Muesli", "icon": "muesli", "kategorie": "Vorrat & Gläser", "beliebt": false, "verfuegbar": true,
       "info": "verschiedene Sorten", "info_en": "various kinds",
       "groessen": [ { "einheit": "750 g", "preis": 9.50 } ] },
     { "name": "Knoblauchpaste", "name_en": "Garlic paste", "icon": "knoblauchpaste", "kategorie": "Vorrat & Gläser", "beliebt": false, "verfuegbar": false,
-      "groessen": [ { "einheit": "1 Glas", "preis": 6.00 } ] }
+      "groessen": [ { "einheit": "1 Glas", "preis": 6.00 } ] },
+
+    { "name": "Eis Bauernhof Gorke", "name_en": "Gorke farm ice cream", "icon": "eis-gorke", "kategorie": "Eis", "beliebt": false, "verfuegbar": true,
+      "info": "verschiedene Sorten", "info_en": "various flavours",
+      "groessen": [ { "einheit": "1 Becher", "preis": 3.20 } ] },
+    { "name": "Babsi's Eis", "name_en": "Babsi's ice cream", "icon": "eis-babsi", "kategorie": "Eis", "beliebt": false, "verfuegbar": true,
+      "info": "verschiedene Sorten", "info_en": "various flavours",
+      "groessen": [ { "einheit": "1 Becher", "preis": 4.00 } ] }
   ]
 }

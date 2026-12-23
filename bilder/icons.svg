@@ -210,6 +210,32 @@
   </g>
 </symbol>
 
+<symbol id="eis-gorke" viewBox="0 0 64 64">
+  <g stroke="#33261A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M48 31l5.5-19a4 4 0 0 1 7.7 2.2L55 33z" fill="#D9AE72"/>
+    <path d="M32 34V22a10.5 10.5 0 0 1 21 0c0 5-1.5 9-4 12z" fill="#7A4A2B"/>
+    <path d="M14.5 34c-2.5-3-4-7-4-11.5a11.5 11.5 0 0 1 23 0c0 4.5-1.5 8.5-4 11.5z" fill="#F6D868"/>
+    <path d="M15.5 21c.7-2.7 2.5-4.5 5-5M38 19.5c.8-1.7 2-2.7 3.7-3" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M13 36h38l-4 18a5 5 0 0 1-5 4.5H22a5 5 0 0 1-5-4.5z" fill="#4E8B3A"/>
+    <path d="M18.5 47c4.5-4 9 4 13.5 0s9 4 13.5 0" fill="none" stroke="#A9CF8E" stroke-width="3"/>
+    <rect x="9" y="31" width="46" height="6.5" rx="3" fill="#A9CF8E"/>
+  </g>
+</symbol>
+
+<symbol id="eis-babsi" viewBox="0 0 64 64">
+  <g stroke="#33261A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M42 28l4-24 14 7-8 22z" fill="#E3AE62"/>
+    <path d="M45 10l13 7M44 17l12 7M53 7.5l-5 20" fill="none" stroke="#A8702F" stroke-width="1.6"/>
+    <path d="M32 34V22a10.5 10.5 0 0 1 21 0c0 5-1.5 9-4 12z" fill="#FFF6E3"/>
+    <path d="M14.5 34c-2.5-3-4-7-4-11.5a11.5 11.5 0 0 1 23 0c0 4.5-1.5 8.5-4 11.5z" fill="#F08FA8"/>
+    <path d="M15.5 21c.7-2.7 2.5-4.5 5-5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M38 19.5c.8-1.7 2-2.7 3.7-3" fill="none" stroke="#D9C9A8" stroke-width="2"/>
+    <path d="M13 36h38l-4 18a5 5 0 0 1-5 4.5H22a5 5 0 0 1-5-4.5z" fill="#2FA9A6"/>
+    <path d="M18.5 47c4.5-4 9 4 13.5 0s9 4 13.5 0" fill="none" stroke="#A8E0DC" stroke-width="3"/>
+    <rect x="9" y="31" width="46" height="6.5" rx="3" fill="#A8E0DC"/>
+  </g>
+</symbol>
+
 <symbol id="eier" viewBox="0 0 64 64">
   <g stroke="#33261A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
     <ellipse cx="20" cy="30" rx="10" ry="13" fill="#D9B48A"/>

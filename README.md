@@ -41,7 +41,7 @@ GitHub-App am Handy:
 
 Geprüft wird: gültiges JSON (Kommas, Klammern), jedes Produkt hat einen Namen
 (höchstens 30 Zeichen) und eine dieser Kategorien: *Gemüse, Obst & Getränke, Öle,
-Milch & Eier, Vorrat & Gläser*; mindestens eine Größe oder `"preis_variabel": true`;
+Milch & Eier, Vorrat & Gläser, Eis*; mindestens eine Größe oder `"preis_variabel": true`;
 Preise zwischen 0.10 und 100 € mit höchstens 2 Nachkommastellen; Fotos (`"foto"`)
 müssen als Datei vorhanden sein; Icons (`"icon"`) müssen in `bilder/icons.svg` existieren.
 
